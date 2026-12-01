@@ -1,55 +1,51 @@
 {
-  "fetched_at": "2026-12-01T03:22:17Z",
+  "fetched_at": "2026-12-01T21:41:28Z",
   "metar": [
     {
       "icaoId": "NZAA",
-      "receiptTime": "2026-12-01T03:04:29.079Z",
-      "obsTime": 1796094000,
-      "reportTime": "2026-12-01T03:00:00.000Z",
-      "temp": 19,
-      "dewp": 12,
-      "wdir": 230,
-      "wspd": 24,
+      "receiptTime": "2026-12-01T21:34:15.159Z",
+      "obsTime": 1796160600,
+      "reportTime": "2026-12-01T21:30:00.000Z",
+      "temp": 18,
+      "dewp": 9,
+      "wdir": 220,
+      "wspd": 18,
       "visib": "6+",
-      "altim": 1008,
+      "altim": 1019,
       "qcField": 2,
       "metarType": "METAR",
-      "rawOb": "METAR NZAA 010300Z AUTO 23024KT 9999 SCT032/// BKN040/// BKN050/// 19/12 Q1008",
+      "rawOb": "METAR NZAA 012130Z AUTO 22018KT 9999 SCT042/// SCT065/// 18/09 Q1019",
       "lat": -37.008,
       "lon": 174.792,
       "elev": 7,
       "name": "Auckland Intl, AU, NZ",
-      "cover": "BKN",
+      "cover": "SCT",
       "clouds": [
         {
           "cover": "SCT",
-          "base": 3200
+          "base": 4200
         },
         {
-          "cover": "BKN",
-          "base": 4000
-        },
-        {
-          "cover": "BKN",
-          "base": 5000
+          "cover": "SCT",
+          "base": 6500
         }
       ],
       "fltCat": "VFR"
     },
     {
       "icaoId": "OEJN",
-      "receiptTime": "2026-12-01T03:00:14.449Z",
-      "obsTime": 1796094000,
-      "reportTime": "2026-12-01T03:00:00.000Z",
-      "temp": 29,
-      "dewp": 25,
-      "wdir": 160,
-      "wspd": 8,
+      "receiptTime": "2026-12-01T21:00:20.034Z",
+      "obsTime": 1796158800,
+      "reportTime": "2026-12-01T21:00:00.000Z",
+      "temp": 28,
+      "dewp": 23,
+      "wdir": 310,
+      "wspd": 7,
       "visib": "6+",
-      "altim": 1009,
+      "altim": 1011,
       "qcField": 16,
       "metarType": "METAR",
-      "rawOb": "METAR OEJN 010300Z 16008KT 9999 SCT035 29/25 Q1009 RERA NOSIG",
+      "rawOb": "METAR OEJN 012100Z 31007KT 9999 SCT040 28/23 Q1011 NOSIG",
       "lat": 21.685,
       "lon": 39.166,
       "elev": 8,
@@ -58,25 +54,25 @@
       "clouds": [
         {
           "cover": "SCT",
-          "base": 3500
+          "base": 4000
         }
       ],
       "fltCat": "VFR"
     },
     {
       "icaoId": "RJBB",
-      "receiptTime": "2026-12-01T03:07:57.261Z",
-      "obsTime": 1796094000,
-      "reportTime": "2026-12-01T03:00:00.000Z",
-      "temp": 17,
-      "dewp": 12,
-      "wdir": 10,
+      "receiptTime": "2026-12-01T21:38:30.339Z",
+      "obsTime": 1796160600,
+      "reportTime": "2026-12-01T21:30:00.000Z",
+      "temp": 12,
+      "dewp": 11,
+      "wdir": 90,
       "wspd": 3,
       "visib": "6+",
-      "altim": 1026,
-      "qcField": 0,
+      "altim": 1029,
+      "qcField": 16,
       "metarType": "METAR",
-      "rawOb": "METAR RJBB 010300Z 01003KT 9999 FEW030 17/12 Q1026 BECMG TL0330 26006KT",
+      "rawOb": "METAR RJBB 012130Z 09003KT 9999 FEW005 12/11 Q1029 NOSIG",
       "lat": 34.434,
       "lon": 135.233,
       "elev": 8,
@@ -85,53 +81,48 @@
       "clouds": [
         {
           "cover": "FEW",
-          "base": 3000
+          "base": 500
         }
       ],
       "fltCat": "VFR"
     },
     {
       "icaoId": "VANM",
-      "receiptTime": "2026-12-01T03:02:30.109Z",
-      "obsTime": 1796094000,
-      "reportTime": "2026-12-01T03:00:00.000Z",
-      "temp": 24,
-      "dewp": 17,
-      "wdir": 70,
-      "wspd": 5,
-      "visib": 0.75,
-      "altim": 1018,
+      "receiptTime": "2026-12-01T21:36:35.165Z",
+      "obsTime": 1796160600,
+      "reportTime": "2026-12-01T21:30:00.000Z",
+      "temp": 21,
+      "dewp": 15,
+      "wdir": 50,
+      "wspd": 3,
+      "visib": 1.55,
+      "altim": 1016,
       "qcField": 16,
       "wxString": "HZ",
       "metarType": "METAR",
-      "rawOb": "METAR VANM 010300Z 07005KT 1200 R26/1900 HZ FEW100 24/17 Q1018 NOSIG",
+      "rawOb": "METAR VANM 012130Z 05003KT 2500 HZ NSC 21/15 Q1016 NOSIG",
       "lat": 18.9846,
       "lon": 73.0653,
       "elev": 56,
       "name": "Navi Mumbai Intl, MM, IN",
-      "cover": "FEW",
-      "clouds": [
-        {
-          "cover": "FEW",
-          "base": 10000
-        }
-      ],
-      "fltCat": "LIFR"
+      "cover": "CLR",
+      "clouds": [],
+      "fltCat": "IFR"
     },
     {
       "icaoId": "WMKK",
-      "receiptTime": "2026-12-01T03:08:16.828Z",
-      "obsTime": 1796094000,
-      "reportTime": "2026-12-01T03:00:00.000Z",
-      "temp": 31,
-      "dewp": 25,
-      "wdir": "VRB",
-      "wspd": 4,
-      "visib": "6+",
-      "altim": 1013,
+      "receiptTime": "2026-12-01T21:38:24.778Z",
+      "obsTime": 1796160600,
+      "reportTime": "2026-12-01T21:30:00.000Z",
+      "temp": 25,
+      "dewp": 24,
+      "wdir": 0,
+      "wspd": 0,
+      "visib": 4.97,
+      "altim": 1011,
       "qcField": 16,
       "metarType": "METAR",
-      "rawOb": "METAR WMKK 010300Z VRB04KT 9999 FEW018 31/25 Q1013 NOSIG",
+      "rawOb": "METAR WMKK 012130Z 00000KT 8000 FEW010 25/24 Q1011 NOSIG",
       "lat": 2.747,
       "lon": 101.714,
       "elev": 21,
@@ -140,87 +131,97 @@
       "clouds": [
         {
           "cover": "FEW",
-          "base": 1800
+          "base": 1000
+        }
+      ],
+      "fltCat": "MVFR"
+    },
+    {
+      "icaoId": "YBBN",
+      "receiptTime": "2026-12-01T21:36:18.150Z",
+      "obsTime": 1796160600,
+      "reportTime": "2026-12-01T21:30:00.000Z",
+      "temp": 23,
+      "dewp": 16,
+      "wdir": 140,
+      "wspd": 7,
+      "visib": "6+",
+      "altim": 1022,
+      "qcField": 0,
+      "metarType": "METAR",
+      "rawOb": "METAR YBBN 012130Z 14007KT 9999 SCT040 23/16 Q1022",
+      "lat": -27.391,
+      "lon": 153.13,
+      "elev": 3,
+      "name": "Brisbane Intl, QL, AU",
+      "cover": "SCT",
+      "clouds": [
+        {
+          "cover": "SCT",
+          "base": 4000
         }
       ],
       "fltCat": "VFR"
     },
     {
-      "icaoId": "YBBN",
-      "receiptTime": "2026-12-01T03:08:12.194Z",
-      "obsTime": 1796094000,
-      "reportTime": "2026-12-01T03:00:00.000Z",
-      "temp": 26,
-      "dewp": 15,
-      "wdir": 130,
-      "wspd": 13,
-      "visib": "6+",
-      "altim": 1021,
-      "qcField": 2,
-      "metarType": "METAR",
-      "rawOb": "METAR YBBN 010300Z AUTO 13013KT 9999 // NCD 26/15 Q1021",
-      "lat": -27.391,
-      "lon": 153.13,
-      "elev": 3,
-      "name": "Brisbane Intl, QL, AU",
-      "cover": "CLR",
-      "clouds": [],
-      "fltCat": "VFR"
-    },
-    {
       "icaoId": "ZGGG",
-      "receiptTime": "2026-12-01T03:06:02.271Z",
-      "obsTime": 1796094000,
-      "reportTime": "2026-12-01T03:00:00.000Z",
-      "temp": 26,
-      "dewp": 17,
-      "wdir": "VRB",
+      "receiptTime": "2026-12-01T21:36:36.724Z",
+      "obsTime": 1796160600,
+      "reportTime": "2026-12-01T21:30:00.000Z",
+      "temp": 19,
+      "dewp": 19,
+      "wdir": 70,
       "wspd": 2,
       "visib": "6+",
-      "altim": 1023,
+      "altim": 1021,
       "qcField": 16,
       "metarType": "METAR",
-      "rawOb": "METAR ZGGG 010300Z VRB01MPS CAVOK 26/17 Q1023 NOSIG",
+      "rawOb": "METAR ZGGG 012130Z 07001MPS 9999 FEW033 19/19 Q1021 NOSIG",
       "lat": 23.392,
       "lon": 113.307,
       "elev": 11,
       "name": "Guangzhou/Baiyun Intl, GD, CN",
-      "cover": "CAVOK",
-      "clouds": [],
+      "cover": "FEW",
+      "clouds": [
+        {
+          "cover": "FEW",
+          "base": 3300
+        }
+      ],
       "fltCat": "VFR"
     },
     {
       "icaoId": "ZSPD",
-      "receiptTime": "2026-12-01T03:06:02.406Z",
-      "obsTime": 1796094000,
-      "reportTime": "2026-12-01T03:00:00.000Z",
-      "temp": 21,
-      "dewp": 10,
-      "wdir": 190,
-      "wspd": 4,
-      "visib": "6+",
-      "altim": 1025,
+      "receiptTime": "2026-12-01T21:36:36.836Z",
+      "obsTime": 1796160600,
+      "reportTime": "2026-12-01T21:30:00.000Z",
+      "temp": 15,
+      "dewp": 15,
+      "wdir": 150,
+      "wspd": 6,
+      "visib": 4.97,
+      "altim": 1022,
       "qcField": 16,
       "metarType": "METAR",
-      "rawOb": "METAR ZSPD 010300Z 19002MPS 150V240 CAVOK 21/10 Q1025 NOSIG",
+      "rawOb": "METAR ZSPD 012130Z 15003MPS 8000 NSC 15/15 Q1022 NOSIG",
       "lat": 31.146,
       "lon": 121.8,
       "elev": 4,
       "name": "Shanghai/Pudong Intl, SH, CN",
-      "cover": "CAVOK",
+      "cover": "CLR",
       "clouds": [],
-      "fltCat": "VFR"
+      "fltCat": "MVFR"
     }
   ],
   "taf": [
     {
       "icaoId": "NZAA",
-      "dbPopTime": "2026-12-01T02:19:02.325Z",
-      "bulletinTime": "2026-12-01T02:00:00.000Z",
-      "issueTime": "2026-12-01T02:18:00.000Z",
-      "validTimeFrom": 1796094000,
-      "validTimeTo": 1796191200,
-      "rawTAF": "TAF NZAA 010218Z 0103/0206 25018KT 9999 SCT045",
+      "dbPopTime": "2026-12-01T20:05:41.488Z",
+      "bulletinTime": "2026-12-01T20:00:00.000Z",
+      "issueTime": "2026-12-01T20:02:00.000Z",
+      "validTimeFrom": 1796158800,
+      "validTimeTo": 1796256000,
+      "rawTAF": "TAF NZAA 012002Z 0121/0224 22018KT 9999 -SHRA SCT040 BECMG 0210/0212 24008KT",
       "mostRecent": 1,
       "remarks": "",
       "lat": -37.008,
@@ -230,12 +231,12 @@
       "name": "Auckland Intl",
       "fcsts": [
         {
-          "timeFrom": 1796094000,
-          "timeTo": 1796191200,
+          "timeFrom": 1796158800,
+          "timeTo": 1796205600,
           "timeBec": null,
           "fcstChange": null,
           "probability": null,
-          "wdir": 250,
+          "wdir": 220,
           "wspd": 18,
           "wgst": null,
           "wshearHgt": null,
@@ -244,12 +245,39 @@
           "visib": "6+",
           "altim": null,
           "vertVis": null,
-          "wxString": null,
+          "wxString": "-SHRA",
           "notDecoded": null,
           "clouds": [
             {
               "cover": "SCT",
-              "base": 4500,
+              "base": 4000,
+              "type": null
+            }
+          ],
+          "icgTurb": [],
+          "temp": []
+        },
+        {
+          "timeFrom": 1796205600,
+          "timeTo": 1796256000,
+          "timeBec": 1796212800,
+          "fcstChange": "BECMG",
+          "probability": null,
+          "wdir": 240,
+          "wspd": 8,
+          "wgst": null,
+          "wshearHgt": null,
+          "wshearDir": null,
+          "wshearSpd": null,
+          "visib": "6+",
+          "altim": null,
+          "vertVis": null,
+          "wxString": "-SHRA",
+          "notDecoded": null,
+          "clouds": [
+            {
+              "cover": "SCT",
+              "base": 4000,
               "type": null
             }
           ],
@@ -260,12 +288,12 @@
     },
     {
       "icaoId": "OEJN",
-      "dbPopTime": "2026-11-30T23:47:49.272Z",
-      "bulletinTime": "2026-11-30T23:00:00.000Z",
-      "issueTime": "2026-11-30T23:00:00.000Z",
-      "validTimeFrom": 1796083200,
-      "validTimeTo": 1796191200,
-      "rawTAF": "TAF OEJN 302300Z 0100/0206 19013KT 7000 SCT040 TEMPO 0106/0114 VRB28KT 1500 BLDU TSRA FEW035CB BKN040 PROB30 TEMPO 0106/0112 0800 OVC040 BECMG 0120/0122 36010KT",
+      "dbPopTime": "2026-12-01T17:09:52.720Z",
+      "bulletinTime": "2026-12-01T17:00:00.000Z",
+      "issueTime": "2026-12-01T17:00:00.000Z",
+      "validTimeFrom": 1796148000,
+      "validTimeTo": 1796256000,
+      "rawTAF": "TAF OEJN 011700Z 0118/0224 34010KT 7000 SCT040 PROB30 TEMPO 0118/0203 TS FEW030CB BKN040 BECMG 0200/0202 04010KT BECMG 0206/0208 33012KT",
       "mostRecent": 1,
       "remarks": "",
       "lat": 21.685,
@@ -275,98 +303,12 @@
       "name": "Jeddah/King Abdulaziz Intl",
       "fcsts": [
         {
-          "timeFrom": 1796083200,
-          "timeTo": 1796155200,
+          "timeFrom": 1796148000,
+          "timeTo": 1796169600,
           "timeBec": null,
           "fcstChange": null,
           "probability": null,
-          "wdir": 190,
-          "wspd": 13,
-          "wgst": null,
-          "wshearHgt": null,
-          "wshearDir": null,
-          "wshearSpd": null,
-          "visib": 4.35,
-          "altim": null,
-          "vertVis": null,
-          "wxString": null,
-          "notDecoded": null,
-          "clouds": [
-            {
-              "cover": "SCT",
-              "base": 4000,
-              "type": null
-            }
-          ],
-          "icgTurb": [],
-          "temp": []
-        },
-        {
-          "timeFrom": 1796104800,
-          "timeTo": 1796133600,
-          "timeBec": null,
-          "fcstChange": "TEMPO",
-          "probability": null,
-          "wdir": "VRB",
-          "wspd": 28,
-          "wgst": null,
-          "wshearHgt": null,
-          "wshearDir": null,
-          "wshearSpd": null,
-          "visib": 0.93,
-          "altim": null,
-          "vertVis": null,
-          "wxString": "BLDU TSRA",
-          "notDecoded": null,
-          "clouds": [
-            {
-              "cover": "FEW",
-              "base": 3500,
-              "type": "CB"
-            },
-            {
-              "cover": "BKN",
-              "base": 4000,
-              "type": null
-            }
-          ],
-          "icgTurb": [],
-          "temp": []
-        },
-        {
-          "timeFrom": 1796104800,
-          "timeTo": 1796126400,
-          "timeBec": null,
-          "fcstChange": "TEMPO",
-          "probability": 30,
-          "wdir": null,
-          "wspd": null,
-          "wgst": null,
-          "wshearHgt": null,
-          "wshearDir": null,
-          "wshearSpd": null,
-          "visib": 0.5,
-          "altim": null,
-          "vertVis": null,
-          "wxString": null,
-          "notDecoded": null,
-          "clouds": [
-            {
-              "cover": "OVC",
-              "base": 4000,
-              "type": null
-            }
-          ],
-          "icgTurb": [],
-          "temp": []
-        },
-        {
-          "timeFrom": 1796155200,
-          "timeTo": 1796191200,
-          "timeBec": 1796162400,
-          "fcstChange": "BECMG",
-          "probability": null,
-          "wdir": 360,
+          "wdir": 340,
           "wspd": 10,
           "wgst": null,
           "wshearHgt": null,
@@ -386,17 +328,103 @@
           ],
           "icgTurb": [],
           "temp": []
+        },
+        {
+          "timeFrom": 1796148000,
+          "timeTo": 1796180400,
+          "timeBec": null,
+          "fcstChange": "TEMPO",
+          "probability": 30,
+          "wdir": null,
+          "wspd": null,
+          "wgst": null,
+          "wshearHgt": null,
+          "wshearDir": null,
+          "wshearSpd": null,
+          "visib": "",
+          "altim": null,
+          "vertVis": null,
+          "wxString": "TS",
+          "notDecoded": null,
+          "clouds": [
+            {
+              "cover": "FEW",
+              "base": 3000,
+              "type": "CB"
+            },
+            {
+              "cover": "BKN",
+              "base": 4000,
+              "type": null
+            }
+          ],
+          "icgTurb": [],
+          "temp": []
+        },
+        {
+          "timeFrom": 1796169600,
+          "timeTo": 1796191200,
+          "timeBec": 1796176800,
+          "fcstChange": "BECMG",
+          "probability": null,
+          "wdir": 40,
+          "wspd": 10,
+          "wgst": null,
+          "wshearHgt": null,
+          "wshearDir": null,
+          "wshearSpd": null,
+          "visib": 4.35,
+          "altim": null,
+          "vertVis": null,
+          "wxString": null,
+          "notDecoded": null,
+          "clouds": [
+            {
+              "cover": "SCT",
+              "base": 4000,
+              "type": null
+            }
+          ],
+          "icgTurb": [],
+          "temp": []
+        },
+        {
+          "timeFrom": 1796191200,
+          "timeTo": 1796256000,
+          "timeBec": 1796198400,
+          "fcstChange": "BECMG",
+          "probability": null,
+          "wdir": 330,
+          "wspd": 12,
+          "wgst": null,
+          "wshearHgt": null,
+          "wshearDir": null,
+          "wshearSpd": null,
+          "visib": 4.35,
+          "altim": null,
+          "vertVis": null,
+          "wxString": null,
+          "notDecoded": null,
+          "clouds": [
+            {
+              "cover": "SCT",
+              "base": 4000,
+              "type": null
+            }
+          ],
+          "icgTurb": [],
+          "temp": []
         }
       ]
     },
     {
       "icaoId": "RJBB",
-      "dbPopTime": "2026-12-01T00:50:43.056Z",
-      "bulletinTime": "2026-11-30T23:00:00.000Z",
-      "issueTime": "2026-12-01T00:49:00.000Z",
-      "validTimeFrom": 1796083200,
-      "validTimeTo": 1796191200,
-      "rawTAF": "TAF AMD RJBB 010049Z 0100/0206 04005KT 9999 FEW020 BKN040 BECMG 0101/0103 26008KT BECMG 0112/0115 07008KT",
+      "dbPopTime": "2026-12-01T17:27:34.940Z",
+      "bulletinTime": "2026-12-01T17:00:00.000Z",
+      "issueTime": "2026-12-01T17:05:00.000Z",
+      "validTimeFrom": 1796148000,
+      "validTimeTo": 1796256000,
+      "rawTAF": "TAF RJBB 011705Z 0118/0300 01005KT 9999 FEW020 BECMG 0202/0204 31005KT BECMG 0215/0218 11004KT",
       "mostRecent": 1,
       "remarks": "",
       "lat": 34.434,
@@ -406,12 +434,12 @@
       "name": "Osaka/Kansai Intl",
       "fcsts": [
         {
-          "timeFrom": 1796083200,
-          "timeTo": 1796086800,
+          "timeFrom": 1796148000,
+          "timeTo": 1796176800,
           "timeBec": null,
           "fcstChange": null,
           "probability": null,
-          "wdir": 40,
+          "wdir": 10,
           "wspd": 5,
           "wgst": null,
           "wshearHgt": null,
@@ -427,24 +455,19 @@
               "cover": "FEW",
               "base": 2000,
               "type": null
-            },
-            {
-              "cover": "BKN",
-              "base": 4000,
-              "type": null
             }
           ],
           "icgTurb": [],
           "temp": []
         },
         {
-          "timeFrom": 1796086800,
-          "timeTo": 1796126400,
-          "timeBec": 1796094000,
+          "timeFrom": 1796176800,
+          "timeTo": 1796223600,
+          "timeBec": 1796184000,
           "fcstChange": "BECMG",
           "probability": null,
-          "wdir": 260,
-          "wspd": 8,
+          "wdir": 310,
+          "wspd": 5,
           "wgst": null,
           "wshearHgt": null,
           "wshearDir": null,
@@ -459,24 +482,19 @@
               "cover": "FEW",
               "base": 2000,
               "type": null
-            },
-            {
-              "cover": "BKN",
-              "base": 4000,
-              "type": null
             }
           ],
           "icgTurb": [],
           "temp": []
         },
         {
-          "timeFrom": 1796126400,
-          "timeTo": 1796191200,
-          "timeBec": 1796137200,
+          "timeFrom": 1796223600,
+          "timeTo": 1796256000,
+          "timeBec": 1796234400,
           "fcstChange": "BECMG",
           "probability": null,
-          "wdir": 70,
-          "wspd": 8,
+          "wdir": 110,
+          "wspd": 4,
           "wgst": null,
           "wshearHgt": null,
           "wshearDir": null,
@@ -490,11 +508,6 @@
             {
               "cover": "FEW",
               "base": 2000,
-              "type": null
-            },
-            {
-              "cover": "BKN",
-              "base": 4000,
               "type": null
             }
           ],
@@ -505,12 +518,12 @@
     },
     {
       "icaoId": "VANM",
-      "dbPopTime": "2026-12-01T02:06:20.324Z",
-      "bulletinTime": "2026-12-01T02:00:00.000Z",
-      "issueTime": "2026-12-01T02:00:00.000Z",
-      "validTimeFrom": 1796094000,
-      "validTimeTo": 1796126400,
-      "rawTAF": "TAF VANM 010200Z 0103/0112 08005KT 2500 HZ FU FEW100 BECMG 0109/0111 27008KT 3000 HZ FU NSC",
+      "dbPopTime": "2026-12-01T20:16:33.063Z",
+      "bulletinTime": "2026-12-01T20:00:00.000Z",
+      "issueTime": "2026-12-01T20:00:00.000Z",
+      "validTimeFrom": 1796158800,
+      "validTimeTo": 1796191200,
+      "rawTAF": "TAF VANM 012000Z 0121/0206 VRB03KT 2000 BR HZ FEW100 TEMPO 0121/0203 1500 BR HZ SCT100 BECMG 0204/0206 15008KT 2000 HZ FU FEW100",
       "mostRecent": 1,
       "remarks": "",
       "lat": 18.984597,
@@ -520,18 +533,72 @@
       "name": "Navi Mumbai Intl",
       "fcsts": [
         {
-          "timeFrom": 1796094000,
-          "timeTo": 1796115600,
+          "timeFrom": 1796158800,
+          "timeTo": 1796184000,
           "timeBec": null,
           "fcstChange": null,
           "probability": null,
-          "wdir": 80,
-          "wspd": 5,
+          "wdir": "VRB",
+          "wspd": 3,
           "wgst": null,
           "wshearHgt": null,
           "wshearDir": null,
           "wshearSpd": null,
-          "visib": 1.55,
+          "visib": 1.24,
+          "altim": null,
+          "vertVis": null,
+          "wxString": "BR HZ",
+          "notDecoded": null,
+          "clouds": [
+            {
+              "cover": "FEW",
+              "base": 10000,
+              "type": null
+            }
+          ],
+          "icgTurb": [],
+          "temp": []
+        },
+        {
+          "timeFrom": 1796158800,
+          "timeTo": 1796180400,
+          "timeBec": null,
+          "fcstChange": "TEMPO",
+          "probability": null,
+          "wdir": null,
+          "wspd": null,
+          "wgst": null,
+          "wshearHgt": null,
+          "wshearDir": null,
+          "wshearSpd": null,
+          "visib": 0.93,
+          "altim": null,
+          "vertVis": null,
+          "wxString": "BR HZ",
+          "notDecoded": null,
+          "clouds": [
+            {
+              "cover": "SCT",
+              "base": 10000,
+              "type": null
+            }
+          ],
+          "icgTurb": [],
+          "temp": []
+        },
+        {
+          "timeFrom": 1796184000,
+          "timeTo": 1796191200,
+          "timeBec": 1796191200,
+          "fcstChange": "BECMG",
+          "probability": null,
+          "wdir": 150,
+          "wspd": 8,
+          "wgst": null,
+          "wshearHgt": null,
+          "wshearDir": null,
+          "wshearSpd": null,
+          "visib": 1.24,
           "altim": null,
           "vertVis": null,
           "wxString": "HZ FU",
@@ -545,44 +612,17 @@
           ],
           "icgTurb": [],
           "temp": []
-        },
-        {
-          "timeFrom": 1796115600,
-          "timeTo": 1796126400,
-          "timeBec": 1796122800,
-          "fcstChange": "BECMG",
-          "probability": null,
-          "wdir": 270,
-          "wspd": 8,
-          "wgst": null,
-          "wshearHgt": null,
-          "wshearDir": null,
-          "wshearSpd": null,
-          "visib": 1.86,
-          "altim": null,
-          "vertVis": null,
-          "wxString": "HZ FU",
-          "notDecoded": null,
-          "clouds": [
-            {
-              "cover": "NSC",
-              "base": null,
-              "type": null
-            }
-          ],
-          "icgTurb": [],
-          "temp": []
         }
       ]
     },
     {
       "icaoId": "WMKK",
-      "dbPopTime": "2026-11-30T23:35:38.620Z",
-      "bulletinTime": "2026-11-30T23:00:00.000Z",
-      "issueTime": "2026-11-30T23:00:00.000Z",
-      "validTimeFrom": 1796083200,
-      "validTimeTo": 1796191200,
-      "rawTAF": "TAF WMKK 302300Z 0100/0206 VRB03KT 9999 FEW028 PROB30 TEMPO 0100/0102 6000 -TSRA FEW010 FEW017CB TEMPO 0107/0111 5000 TSRA FEW017CB",
+      "dbPopTime": "2026-12-01T17:35:22.998Z",
+      "bulletinTime": "2026-12-01T17:00:00.000Z",
+      "issueTime": "2026-12-01T17:00:00.000Z",
+      "validTimeFrom": 1796148000,
+      "validTimeTo": 1796256000,
+      "rawTAF": "TAF WMKK 011700Z 0118/0300 VRB03KT 9000 FEW018 TEMPO 0207/0211 5000 TSRA FEW010 FEW017CB",
       "mostRecent": 1,
       "remarks": "",
       "lat": 2.747,
@@ -592,8 +632,8 @@
       "name": "Kuala Lumpur Intl",
       "fcsts": [
         {
-          "timeFrom": 1796083200,
-          "timeTo": 1796191200,
+          "timeFrom": 1796148000,
+          "timeTo": 1796256000,
           "timeBec": null,
           "fcstChange": null,
           "probability": null,
@@ -603,7 +643,7 @@
           "wshearHgt": null,
           "wshearDir": null,
           "wshearSpd": null,
-          "visib": "6+",
+          "visib": 5.59,
           "altim": null,
           "vertVis": null,
           "wxString": null,
@@ -611,7 +651,7 @@
           "clouds": [
             {
               "cover": "FEW",
-              "base": 2800,
+              "base": 1800,
               "type": null
             }
           ],
@@ -619,40 +659,8 @@
           "temp": []
         },
         {
-          "timeFrom": 1796083200,
-          "timeTo": 1796090400,
-          "timeBec": null,
-          "fcstChange": "TEMPO",
-          "probability": 30,
-          "wdir": null,
-          "wspd": null,
-          "wgst": null,
-          "wshearHgt": null,
-          "wshearDir": null,
-          "wshearSpd": null,
-          "visib": 3.73,
-          "altim": null,
-          "vertVis": null,
-          "wxString": "-TSRA",
-          "notDecoded": null,
-          "clouds": [
-            {
-              "cover": "FEW",
-              "base": 1000,
-              "type": null
-            },
-            {
-              "cover": "FEW",
-              "base": 1700,
-              "type": "CB"
-            }
-          ],
-          "icgTurb": [],
-          "temp": []
-        },
-        {
-          "timeFrom": 1796108400,
-          "timeTo": 1796122800,
+          "timeFrom": 1796194800,
+          "timeTo": 1796209200,
           "timeBec": null,
           "fcstChange": "TEMPO",
           "probability": null,
@@ -670,6 +678,11 @@
           "clouds": [
             {
               "cover": "FEW",
+              "base": 1000,
+              "type": null
+            },
+            {
+              "cover": "FEW",
               "base": 1700,
               "type": "CB"
             }
@@ -681,12 +694,12 @@
     },
     {
       "icaoId": "YBBN",
-      "dbPopTime": "2026-12-01T02:50:20.049Z",
-      "bulletinTime": "2026-12-01T02:00:00.000Z",
-      "issueTime": "2026-12-01T02:10:00.000Z",
-      "validTimeFrom": 1796094000,
-      "validTimeTo": 1796191200,
-      "rawTAF": "TAF YBBN 010210Z 0103/0206 12014KT 9999 SCT035 FM011600 20006KT 9999 SCT030 FM012300 06008KT 9999 SCT035",
+      "dbPopTime": "2026-12-01T20:50:23.082Z",
+      "bulletinTime": "2026-12-01T20:00:00.000Z",
+      "issueTime": "2026-12-01T20:33:00.000Z",
+      "validTimeFrom": 1796158800,
+      "validTimeTo": 1796256000,
+      "rawTAF": "TAF YBBN 012033Z 0121/0300 20006KT 9999 SCT035 FM012300 06010KT 9999 FEW035 FM021600 20006KT 9999 SCT025 INTER 0216/0222 5000 SHRA BKN013",
       "mostRecent": 1,
       "remarks": "",
       "lat": -27.391,
@@ -696,13 +709,13 @@
       "name": "Brisbane Intl",
       "fcsts": [
         {
-          "timeFrom": 1796094000,
-          "timeTo": 1796140800,
+          "timeFrom": 1796158800,
+          "timeTo": 1796166000,
           "timeBec": null,
           "fcstChange": null,
           "probability": null,
-          "wdir": 120,
-          "wspd": 14,
+          "wdir": 200,
+          "wspd": 6,
           "wgst": null,
           "wshearHgt": null,
           "wshearDir": null,
@@ -723,8 +736,35 @@
           "temp": []
         },
         {
-          "timeFrom": 1796140800,
-          "timeTo": 1796166000,
+          "timeFrom": 1796166000,
+          "timeTo": 1796227200,
+          "timeBec": null,
+          "fcstChange": "FM",
+          "probability": null,
+          "wdir": 60,
+          "wspd": 10,
+          "wgst": null,
+          "wshearHgt": null,
+          "wshearDir": null,
+          "wshearSpd": null,
+          "visib": "6+",
+          "altim": null,
+          "vertVis": null,
+          "wxString": null,
+          "notDecoded": null,
+          "clouds": [
+            {
+              "cover": "FEW",
+              "base": 3500,
+              "type": null
+            }
+          ],
+          "icgTurb": [],
+          "temp": []
+        },
+        {
+          "timeFrom": 1796227200,
+          "timeTo": 1796256000,
           "timeBec": null,
           "fcstChange": "FM",
           "probability": null,
@@ -742,7 +782,7 @@
           "clouds": [
             {
               "cover": "SCT",
-              "base": 3000,
+              "base": 2500,
               "type": null
             }
           ],
@@ -750,26 +790,26 @@
           "temp": []
         },
         {
-          "timeFrom": 1796166000,
-          "timeTo": 1796191200,
+          "timeFrom": 1796227200,
+          "timeTo": 1796248800,
           "timeBec": null,
-          "fcstChange": "FM",
+          "fcstChange": "TEMPO",
           "probability": null,
-          "wdir": 60,
-          "wspd": 8,
+          "wdir": null,
+          "wspd": null,
           "wgst": null,
           "wshearHgt": null,
           "wshearDir": null,
           "wshearSpd": null,
-          "visib": "6+",
+          "visib": 3.11,
           "altim": null,
           "vertVis": null,
-          "wxString": null,
+          "wxString": "SHRA",
           "notDecoded": null,
           "clouds": [
             {
-              "cover": "SCT",
-              "base": 3500,
+              "cover": "BKN",
+              "base": 1300,
               "type": null
             }
           ],
@@ -780,12 +820,12 @@
     },
     {
       "icaoId": "ZGGG",
-      "dbPopTime": "2026-11-30T23:10:16.248Z",
-      "bulletinTime": "2026-11-30T23:10:00.000Z",
-      "issueTime": "2026-11-30T21:01:00.000Z",
-      "validTimeFrom": 1796083200,
-      "validTimeTo": 1796191200,
-      "rawTAF": "TAF ZGGG 302101Z 0100/0206 11003MPS 8000 SCT040 TX28/0107Z TX27/0206Z TN19/0122Z",
+      "dbPopTime": "2026-12-01T17:10:16.532Z",
+      "bulletinTime": "2026-12-01T17:10:00.000Z",
+      "issueTime": "2026-12-01T15:02:00.000Z",
+      "validTimeFrom": 1796148000,
+      "validTimeTo": 1796256000,
+      "rawTAF": "TAF ZGGG 011502Z 0118/0224 11003MPS 8000 SCT040 TX28/0207Z TN19/0122Z TN18/0222Z",
       "mostRecent": 1,
       "remarks": "",
       "lat": 23.392,
@@ -795,8 +835,8 @@
       "name": "Guangzhou/Baiyun Intl",
       "fcsts": [
         {
-          "timeFrom": 1796083200,
-          "timeTo": 1796191200,
+          "timeFrom": 1796148000,
+          "timeTo": 1796256000,
           "timeBec": null,
           "fcstChange": null,
           "probability": null,
@@ -821,18 +861,18 @@
           "icgTurb": [],
           "temp": [
             {
-              "validTime": 1796108400,
+              "validTime": 1796194800,
               "surfaceTemp": 28,
-              "maxOrMin": "MAX"
-            },
-            {
-              "validTime": 1796104800,
-              "surfaceTemp": 27,
               "maxOrMin": "MAX"
             },
             {
               "validTime": 1796162400,
               "surfaceTemp": 19,
+              "maxOrMin": "MIN"
+            },
+            {
+              "validTime": 1796162400,
+              "surfaceTemp": 18,
               "maxOrMin": "MIN"
             }
           ]
@@ -841,12 +881,12 @@
     },
     {
       "icaoId": "ZSPD",
-      "dbPopTime": "2026-11-30T23:10:16.435Z",
-      "bulletinTime": "2026-11-30T23:10:00.000Z",
-      "issueTime": "2026-11-30T21:12:00.000Z",
-      "validTimeFrom": 1796083200,
-      "validTimeTo": 1796191200,
-      "rawTAF": "TAF ZSPD 302112Z 0100/0206 17004MPS 8000 SCT030 TX21/0106Z TX22/0206Z TN14/0122Z",
+      "dbPopTime": "2026-12-01T17:10:16.769Z",
+      "bulletinTime": "2026-12-01T17:10:00.000Z",
+      "issueTime": "2026-12-01T15:04:00.000Z",
+      "validTimeFrom": 1796148000,
+      "validTimeTo": 1796256000,
+      "rawTAF": "TAF ZSPD 011504Z 0118/0224 17004MPS 8000 SCT030 TX23/0206Z TN15/0121Z TN15/0221Z TEMPO 0121/0124 2000 BR BECMG 0219/0220 33004MPS",
       "mostRecent": 1,
       "remarks": "",
       "lat": 31.146,
@@ -856,8 +896,8 @@
       "name": "Shanghai/Pudong Intl",
       "fcsts": [
         {
-          "timeFrom": 1796083200,
-          "timeTo": 1796191200,
+          "timeFrom": 1796148000,
+          "timeTo": 1796238000,
           "timeBec": null,
           "fcstChange": null,
           "probability": null,
@@ -882,90 +922,354 @@
           "icgTurb": [],
           "temp": [
             {
-              "validTime": 1796104800,
-              "surfaceTemp": 21,
+              "validTime": 1796191200,
+              "surfaceTemp": 23,
               "maxOrMin": "MAX"
             },
             {
-              "validTime": 1796104800,
-              "surfaceTemp": 22,
-              "maxOrMin": "MAX"
+              "validTime": 1796158800,
+              "surfaceTemp": 15,
+              "maxOrMin": "MIN"
             },
             {
-              "validTime": 1796162400,
-              "surfaceTemp": 14,
+              "validTime": 1796158800,
+              "surfaceTemp": 15,
               "maxOrMin": "MIN"
             }
           ]
+        },
+        {
+          "timeFrom": 1796158800,
+          "timeTo": 1796169600,
+          "timeBec": null,
+          "fcstChange": "TEMPO",
+          "probability": null,
+          "wdir": null,
+          "wspd": null,
+          "wgst": null,
+          "wshearHgt": null,
+          "wshearDir": null,
+          "wshearSpd": null,
+          "visib": 1.24,
+          "altim": null,
+          "vertVis": null,
+          "wxString": "BR",
+          "notDecoded": null,
+          "clouds": [],
+          "icgTurb": [],
+          "temp": []
+        },
+        {
+          "timeFrom": 1796238000,
+          "timeTo": 1796256000,
+          "timeBec": 1796241600,
+          "fcstChange": "BECMG",
+          "probability": null,
+          "wdir": 330,
+          "wspd": 8,
+          "wgst": null,
+          "wshearHgt": null,
+          "wshearDir": null,
+          "wshearSpd": null,
+          "visib": 4.97,
+          "altim": null,
+          "vertVis": null,
+          "wxString": null,
+          "notDecoded": null,
+          "clouds": [
+            {
+              "cover": "SCT",
+              "base": 3000,
+              "type": null
+            }
+          ],
+          "icgTurb": [],
+          "temp": []
         }
       ]
     }
   ],
   "sigmet": [
     {
-      "icaoId": "ZSSS",
-      "firId": "ZSHA",
-      "firName": "ZSHA SHANGHAI",
-      "receiptTime": "2026-11-30T23:07:02.986Z",
-      "validTimeFrom": 1796081400,
-      "validTimeTo": 1796095800,
-      "seriesId": "6",
-      "hazard": "TURB",
-      "qualifier": "SEV",
-      "base": 15000,
-      "top": 36000,
+      "icaoId": "WMKK",
+      "firId": "WMFC",
+      "firName": "WMFC KUALA LUMPUR",
+      "receiptTime": "2026-12-01T18:41:11.918Z",
+      "validTimeFrom": 1796150400,
+      "validTimeTo": 1796161200,
+      "seriesId": "8",
+      "hazard": "TS",
+      "qualifier": "EMBD",
+      "base": null,
+      "top": 50000,
       "geom": "AREA",
       "coords": [
         {
-          "lon": 121.99,
-          "lat": 27
+          "lon": 98.385,
+          "lat": 5.2
         },
         {
-          "lon": 124,
-          "lat": 29
+          "lon": 99.996,
+          "lat": 3.742
         },
         {
-          "lon": 124,
-          "lat": 30.02
+          "lon": 99.9,
+          "lat": 5.6
         },
         {
-          "lon": 124,
-          "lat": 31
+          "lon": 97.633,
+          "lat": 6.617
         },
         {
-          "lon": 115.896,
-          "lat": 31
+          "lon": 97.5,
+          "lat": 6.017
         },
         {
-          "lon": 115.95,
-          "lat": 30.06
+          "lon": 98.367,
+          "lat": 5.217
+        },
+        {
+          "lon": 98.385,
+          "lat": 5.2
+        }
+      ],
+      "dir": "NNW",
+      "spd": "0",
+      "chng": "NC",
+      "rawSigmet": "WSMS31 WMKK 011840\nWMFC SIGMET 8 VALID 011840/012140 WMKK-\nWMFC KUALA LUMPUR FIR EMBD TS\nOBS WI N0427 E09911 - N0513 E09822 - N0601 E09730 - N0637 E09738 -\nN0536 E09954 - N0340 E10000 - N0427 E09911 TOP FL500 MOV NNW NC="
+    },
+    {
+      "icaoId": "WMKK",
+      "firId": "WMFC",
+      "firName": "WMFC KUALA LUMPUR",
+      "receiptTime": "2026-12-01T18:43:59.770Z",
+      "validTimeFrom": 1796150580,
+      "validTimeTo": 1796161200,
+      "seriesId": "9",
+      "hazard": "TS",
+      "qualifier": "EMBD",
+      "base": null,
+      "top": 50000,
+      "geom": "AREA",
+      "coords": [
+        {
+          "lon": 94.417,
+          "lat": 8
+        },
+        {
+          "lon": 94.433,
+          "lat": 9.517
+        },
+        {
+          "lon": 96.367,
+          "lat": 9.483
+        },
+        {
+          "lon": 96.45,
+          "lat": 8
+        },
+        {
+          "lon": 94.417,
+          "lat": 8
+        }
+      ],
+      "dir": "W",
+      "spd": "0",
+      "chng": "NC",
+      "rawSigmet": "WSMS31 WMKK 011843\nWMFC SIGMET 9 VALID 011843/012140 WMKK-\nWMFC KUALA LUMPUR FIR EMBD TS\nOBS WI N0800 E09425 - N0931 E09426 - N0929 E09622 - N0800 E09627 -\nN0800 E09425 TOP FL500 MOV W NC="
+    },
+    {
+      "icaoId": "YMMC",
+      "firId": "YBBB",
+      "firName": "YBBB BRISBANE",
+      "receiptTime": "2026-12-01T18:27:36.567Z",
+      "validTimeFrom": 1796151780,
+      "validTimeTo": 1796166180,
+      "seriesId": "V01",
+      "hazard": "TURB",
+      "qualifier": "SEV",
+      "base": 16000,
+      "top": 34000,
+      "geom": "AREA",
+      "coords": [
+        {
+          "lon": 150.19,
+          "lat": -44.166
+        },
+        {
+          "lon": 149.95,
+          "lat": -44.53
+        },
+        {
+          "lon": 149.98,
+          "lat": -45.01
+        },
+        {
+          "lon": 151.306,
+          "lat": -45.007
+        },
+        {
+          "lon": 150.19,
+          "lat": -44.166
+        }
+      ],
+      "dir": "SE",
+      "spd": "25",
+      "chng": "NC",
+      "rawSigmet": "WSAU21 YMMC 011827\nYBBB SIGMET V01 VALID 011903/012303 YMMC-\nYBBB BRISBANE FIR SEV TURB FCST WI S4030 E14520 - S4710 E15410 -\nS4830 E15240 - S5050 E15950 - S5240 E15840 - S5020 E15030 - S4430\nE14320 FL160/340 MOV SE 25KT NC="
+    },
+    {
+      "icaoId": "ZGGG",
+      "firId": "ZGZU",
+      "firName": "ZGZU GUANGZHOU",
+      "receiptTime": "2026-12-01T19:10:01.319Z",
+      "validTimeFrom": 1796152200,
+      "validTimeTo": 1796166600,
+      "seriesId": "1",
+      "hazard": "TS",
+      "qualifier": "EMBD",
+      "base": null,
+      "top": 24000,
+      "geom": "AREA",
+      "coords": [
+        {
+          "lon": 114.613,
+          "lat": 25.861
+        },
+        {
+          "lon": 114.13,
+          "lat": 26.03
+        },
+        {
+          "lon": 113.96,
+          "lat": 26.64
+        },
+        {
+          "lon": 113.974,
+          "lat": 26.694
+        },
+        {
+          "lon": 113.967,
+          "lat": 26.7
+        },
+        {
+          "lon": 114.121,
+          "lat": 27.279
         },
         {
           "lon": 114.57,
           "lat": 29.06
         },
         {
-          "lon": 114.051,
-          "lat": 27
+          "lon": 113.714,
+          "lat": 29.248
         },
         {
-          "lon": 121.99,
-          "lat": 27
+          "lon": 109.5,
+          "lat": 29.467
+        },
+        {
+          "lon": 109.467,
+          "lat": 26.417
+        },
+        {
+          "lon": 106.117,
+          "lat": 23.983
+        },
+        {
+          "lon": 114.613,
+          "lat": 25.861
+        }
+      ],
+      "dir": "NE",
+      "spd": "32",
+      "chng": "NC",
+      "rawSigmet": "WSCI35 ZGGG 011859\nZGZU SIGMET 1 VALID 011910/012310 ZGGG-\nZGZU GUANGZHOU FIR EMBD TS FCST WI N2555 E11452 - N2359 E10607 -\n N2625 E10928 - N2928 E10930 - N2912 E11438 - N2642 E11358 - N2555\n E11452 TOP FL240 MOV NE 60KMH NC="
+    },
+    {
+      "icaoId": "YMMC",
+      "firId": "YBBB",
+      "firName": "YBBB BRISBANE",
+      "receiptTime": "2026-12-01T18:35:48.349Z",
+      "validTimeFrom": 1796152380,
+      "validTimeTo": 1796166780,
+      "seriesId": "W01",
+      "hazard": "ICE",
+      "qualifier": "SEV",
+      "base": 3500,
+      "top": 19000,
+      "geom": "AREA",
+      "coords": [
+        {
+          "lon": 149.954,
+          "lat": -44.596
+        },
+        {
+          "lon": 149.98,
+          "lat": -45.01
+        },
+        {
+          "lon": 151.189,
+          "lat": -45.008
+        },
+        {
+          "lon": 149.954,
+          "lat": -44.596
         }
       ],
       "dir": "E",
-      "spd": "10",
+      "spd": "40",
       "chng": "NC",
-      "rawSigmet": "WSCI34 ZSSS 302306\nZSHA SIGMET 6 VALID 302330/010330 ZSSS-\nZSHA SHANGHAI FIR SEV TURB FCST\nN OF N27 AND S OF N31 FL150/360\nMOV E 20KMH NC="
+      "rawSigmet": "WSAU21 YMMC 011835\nYBBB SIGMET W01 VALID 011913/012313 YMMC-\nYBBB BRISBANE FIR SEV ICE FCST WI S4030 E14300 - S4117 E14509 -\nS4340 E14710 - S4600 E15410 - S4850 E15210 - S4330 E14240\n3500FT/FL190 MOV E 40KT NC="
+    },
+    {
+      "icaoId": "NZKL",
+      "firId": "NZZO",
+      "firName": "NZZO AUCKLAND OCEANIC",
+      "receiptTime": "2026-12-01T19:22:42.936Z",
+      "validTimeFrom": 1796152920,
+      "validTimeTo": 1796167320,
+      "seriesId": "34",
+      "hazard": "TS",
+      "qualifier": "EMBD",
+      "base": null,
+      "top": 54000,
+      "geom": "AREA",
+      "coords": [
+        {
+          "lon": -169.167,
+          "lat": -9.667
+        },
+        {
+          "lon": -170.5,
+          "lat": -7.667
+        },
+        {
+          "lon": -167.333,
+          "lat": -6
+        },
+        {
+          "lon": -166.333,
+          "lat": -7
+        },
+        {
+          "lon": -169.167,
+          "lat": -9.667
+        }
+      ],
+      "dir": "-",
+      "spd": "0",
+      "chng": "NC",
+      "rawSigmet": "WSPS21 NZKL 011915\nNZZO SIGMET 34 VALID 011922/012322 NZKL-\nNZZO AUCKLAND OCEANIC FIR EMBD TS OBS WI S0940 W16910 - S0740 W17030\n- S0600 W16720 - S0700 W16620 - S0940 W16910 TOP FL540 STNR NC="
     },
     {
       "icaoId": "ZSSS",
       "firId": "ZSHA",
       "firName": "ZSHA SHANGHAI",
-      "receiptTime": "2026-11-30T23:30:23.941Z",
-      "validTimeFrom": 1796081400,
-      "validTimeTo": 1796095800,
-      "seriesId": "7",
+      "receiptTime": "2026-12-01T19:02:22.981Z",
+      "validTimeFrom": 1796153400,
+      "validTimeTo": 1796167800,
+      "seriesId": "5",
       "hazard": "TURB",
       "qualifier": "SEV",
       "base": 15000,
@@ -1020,618 +1324,266 @@
       "dir": "E",
       "spd": "10",
       "chng": "NC",
-      "rawSigmet": "WSCI34 ZSSS 302327\nZSHA SIGMET 7 VALID 302330/010330 ZSSS-\nZSHA SHANGHAI FIR SEV TURB FCST\nN OF N27 AND S OF N33 FL150/360\nMOV E 20KMH NC="
-    },
-    {
-      "icaoId": "OEJD",
-      "firId": "OEJD",
-      "firName": "OEJD JEDDAH",
-      "receiptTime": "2026-11-30T23:28:59.926Z",
-      "validTimeFrom": 1796083200,
-      "validTimeTo": 1796097600,
-      "seriesId": "01",
-      "hazard": "TS",
-      "qualifier": "EMBD",
-      "base": null,
-      "top": 34000,
-      "geom": "AREA",
-      "coords": [
-        {
-          "lon": 50.366,
-          "lat": 26.428
-        },
-        {
-          "lon": 50.37,
-          "lat": 26.51
-        },
-        {
-          "lon": 49.17,
-          "lat": 27.85
-        },
-        {
-          "lon": 48.926,
-          "lat": 28.194
-        },
-        {
-          "lon": 48.579,
-          "lat": 28.526
-        },
-        {
-          "lon": 47.64,
-          "lat": 28.56
-        },
-        {
-          "lon": 47.47,
-          "lat": 28.98
-        },
-        {
-          "lon": 46.53,
-          "lat": 29.1
-        },
-        {
-          "lon": 46.36,
-          "lat": 29.06
-        },
-        {
-          "lon": 45.6,
-          "lat": 29.12
-        },
-        {
-          "lon": 44.72,
-          "lat": 29.19
-        },
-        {
-          "lon": 44.61,
-          "lat": 29.26
-        },
-        {
-          "lon": 43.7,
-          "lat": 29.9
-        },
-        {
-          "lon": 42.67,
-          "lat": 30.64
-        },
-        {
-          "lon": 42.08,
-          "lat": 31.08
-        },
-        {
-          "lon": 41.51,
-          "lat": 31.37
-        },
-        {
-          "lon": 41.098,
-          "lat": 31.58
-        },
-        {
-          "lon": 37.117,
-          "lat": 24.167
-        },
-        {
-          "lon": 39.617,
-          "lat": 19.783
-        },
-        {
-          "lon": 50.366,
-          "lat": 26.428
-        }
-      ],
-      "dir": "NE",
-      "spd": "0",
-      "chng": "NC",
-      "rawSigmet": "WSSD20 OEJD 302329\nOEJD SIGMET 01 VALID 010000/010400 OEJN-\nOEJD JEDDAH  FIR EMBD TS OBS WI N1947 E03937 - N2410 E03707 - N3135\nE04106 -\nN2837 E04829 - N2635 E05037 - N1947 E03937\nTOP ABV FL340 MOV NE NC="
-    },
-    {
-      "icaoId": "VABB",
-      "firId": "VABF",
-      "firName": "VABF MUMBAI",
-      "receiptTime": "2026-12-01T01:51:05.383Z",
-      "validTimeFrom": 1796085300,
-      "validTimeTo": 1796099700,
-      "seriesId": "1",
-      "hazard": "TS",
-      "qualifier": "EMBD",
-      "base": null,
-      "top": 48000,
-      "geom": "AREA",
-      "coords": [
-        {
-          "lon": 60.25,
-          "lat": 10.4
-        },
-        {
-          "lon": 65.167,
-          "lat": 11.133
-        },
-        {
-          "lon": 69.133,
-          "lat": 3.383
-        },
-        {
-          "lon": 60.417,
-          "lat": 3.167
-        },
-        {
-          "lon": 60.25,
-          "lat": 10.4
-        }
-      ],
-      "dir": "-",
-      "spd": "0",
-      "chng": "NC",
-      "rawSigmet": "WSIN90 VABB 010015 RRA\nVABF SIGMET 1 VALID 010035/010435 VABB-\nVABF MUMBAI FIR EMBD TS FCST WI N1024 E06015 - N1108 E06510 -\nN0323 E06908 - N0310 E06025 - N1024 E06015\nTOP FL480 STNR NC="
-    },
-    {
-      "icaoId": "RJTD",
-      "firId": "RJJJ",
-      "firName": "RJJJ FUKUOKA",
-      "receiptTime": "2026-12-01T00:41:14.439Z",
-      "validTimeFrom": 1796085600,
-      "validTimeTo": 1796100000,
-      "seriesId": "V01",
-      "hazard": "MTW",
-      "qualifier": "SEV",
-      "base": 2000,
-      "top": 10000,
-      "geom": "AREA",
-      "coords": [
-        {
-          "lon": 140,
-          "lat": 36.667
-        },
-        {
-          "lon": 140,
-          "lat": 37.833
-        },
-        {
-          "lon": 140.833,
-          "lat": 40.667
-        },
-        {
-          "lon": 141.833,
-          "lat": 40.667
-        },
-        {
-          "lon": 142.333,
-          "lat": 39.167
-        },
-        {
-          "lon": 141.333,
-          "lat": 37
-        },
-        {
-          "lon": 140,
-          "lat": 36.667
-        }
-      ],
-      "dir": "-",
-      "spd": "0",
-      "chng": "INTSF",
-      "rawSigmet": "WSJP31 RJTD 010040\nRJJJ SIGMET V01 VALID 010040/010440 RJTD-\nRJJJ FUKUOKA FIR SEV MTW FCST WI N3640 E14000 - N3750 E14000 - N4040\nE14050 - N4040 E14150 - N3910 E14220 - N3700 E14120 - N3640 E14000\nFL020/100 STNR INTSF="
+      "rawSigmet": "WSCI34 ZSSS 011901\nZSHA SIGMET 5 VALID 011930/012330 ZSSS-\nZSHA SHANGHAI FIR SEV TURB FCST\nN OF N27 AND S OF N33 FL150/360\nMOV E 20KMH NC="
     },
     {
       "icaoId": "NZKL",
       "firId": "NZZO",
       "firName": "NZZO AUCKLAND OCEANIC",
-      "receiptTime": "2026-12-01T00:57:11.216Z",
-      "validTimeFrom": 1796086620,
-      "validTimeTo": 1796101020,
-      "seriesId": "5",
-      "hazard": "ICE",
-      "qualifier": "SEV",
-      "base": 10000,
-      "top": 25000,
-      "geom": "AREA",
-      "coords": [
-        {
-          "lon": 179.333,
-          "lat": -39.333
-        },
-        {
-          "lon": 179.833,
-          "lat": -41.333
-        },
-        {
-          "lon": 178.667,
-          "lat": -41.667
-        },
-        {
-          "lon": 178.167,
-          "lat": -40.333
-        },
-        {
-          "lon": 179.333,
-          "lat": -39.333
-        }
-      ],
-      "dir": "NE",
-      "spd": "20",
-      "chng": "NC",
-      "rawSigmet": "WSPS21 NZKL 010052\nNZZO SIGMET 5 VALID 010057/010457 NZKL-\nNZZO AUCKLAND OCEANIC FIR SEV ICE FCST WI S3920 E17920 - S4120\nE17950 - S4140 E17840 - S4020 E17810 - S3920 E17920 FL100/250 MOV NE\n20KT NC="
-    },
-    {
-      "icaoId": "WMKK",
-      "firId": "WMFC",
-      "firName": "WMFC KUALA LUMPUR",
-      "receiptTime": "2026-12-01T00:59:43.292Z",
-      "validTimeFrom": 1796086800,
-      "validTimeTo": 1796097600,
-      "seriesId": "1",
-      "hazard": "TS",
-      "qualifier": "EMBD",
-      "base": null,
-      "top": 50000,
-      "geom": "AREA",
-      "coords": [
-        {
-          "lon": 100.033,
-          "lat": 3.709
-        },
-        {
-          "lon": 98.621,
-          "lat": 4.986
-        },
-        {
-          "lon": 97.517,
-          "lat": 6.017
-        },
-        {
-          "lon": 94.417,
-          "lat": 6
-        },
-        {
-          "lon": 94.433,
-          "lat": 8.083
-        },
-        {
-          "lon": 97.995,
-          "lat": 7.23
-        },
-        {
-          "lon": 98,
-          "lat": 7.22
-        },
-        {
-          "lon": 98.087,
-          "lat": 7.179
-        },
-        {
-          "lon": 100.6,
-          "lat": 4.617
-        },
-        {
-          "lon": 100.033,
-          "lat": 3.709
-        }
-      ],
-      "dir": "NW",
-      "spd": "10",
-      "chng": "NC",
-      "rawSigmet": "WSMS31 WMKK 010059\nWMFC SIGMET 1 VALID 010100/010400 WMKK-\nWMFC KUALA LUMPUR FIR EMBD TS\nOBS WI N0601 E09731 - N0600 E09425 - N0805 E09426 - N0713 E09803 -\nN0437 E10036 - N0341 E10001 - N0601 E09731 TOP FL500 MOV NW 10KT NC="
-    },
-    {
-      "icaoId": "NZKL",
-      "firId": "NZZC",
-      "firName": "NZZC NEW ZEALAND",
-      "receiptTime": "2026-12-01T01:10:25.375Z",
-      "validTimeFrom": 1796087400,
-      "validTimeTo": 1796101800,
-      "seriesId": "3",
-      "hazard": "ICE",
-      "qualifier": "SEV",
-      "base": 10000,
-      "top": 22000,
-      "geom": "AREA",
-      "coords": [
-        {
-          "lon": 175.606,
-          "lat": -33.808
-        },
-        {
-          "lon": 175.5,
-          "lat": -33.79
-        },
-        {
-          "lon": 175.015,
-          "lat": -33.79
-        },
-        {
-          "lon": 175.167,
-          "lat": -35
-        },
-        {
-          "lon": 177.5,
-          "lat": -39.333
-        },
-        {
-          "lon": 178.333,
-          "lat": -40.167
-        },
-        {
-          "lon": 178.812,
-          "lat": -39.757
-        },
-        {
-          "lon": 179.434,
-          "lat": -39.067
-        },
-        {
-          "lon": 178.5,
-          "lat": -37.667
-        },
-        {
-          "lon": 175.606,
-          "lat": -33.808
-        }
-      ],
-      "dir": "ENE",
-      "spd": "20",
-      "chng": "NC",
-      "rawSigmet": "WSNZ21 NZKL 010108\nNZZC SIGMET 3 VALID 010110/010510 NZKL-\nNZZC NEW ZEALAND FIR SEV ICE FCST WI S3740 E17830 - S3910 E17930 -\nS4010 E17820 - S3920 E17730 - S3500 E17510 - S3340 E17500 - S3340\nE17530 - S3740 E17830 FL100/220 MOV ENE 20KT NC="
-    },
-    {
-      "icaoId": "NZKL",
-      "firId": "NZZC",
-      "firName": "NZZC NEW ZEALAND",
-      "receiptTime": "2026-12-01T01:12:42.941Z",
-      "validTimeFrom": 1796087520,
-      "validTimeTo": 1796101920,
-      "seriesId": "6",
+      "receiptTime": "2026-12-01T19:33:54.814Z",
+      "validTimeFrom": 1796153580,
+      "validTimeTo": 1796167980,
+      "seriesId": "36",
       "hazard": "TURB",
       "qualifier": "SEV",
-      "base": 0,
-      "top": 6000,
+      "base": 26000,
+      "top": 41000,
       "geom": "AREA",
       "coords": [
         {
-          "lon": 174.5,
+          "lon": -175.667,
           "lat": -41.333
-        },
-        {
-          "lon": 175.833,
-          "lat": -40.333
-        },
-        {
-          "lon": 176.333,
-          "lat": -40.833
-        },
-        {
-          "lon": 175.5,
-          "lat": -41.667
-        },
-        {
-          "lon": 174.5,
-          "lat": -41.333
-        }
-      ],
-      "dir": "-",
-      "spd": "0",
-      "chng": "NC",
-      "rawSigmet": "WSNZ21 NZKL 010110\nNZZC SIGMET 6 VALID 010112/010512 NZKL-\nNZZC NEW ZEALAND FIR SEV TURB FCST WI S4120 E17430 - S4020 E17550 -\nS4050 E17620 - S4140 E17530 - S4120 E17430 SFC/6000FT STNR NC="
-    },
-    {
-      "icaoId": "NZKL",
-      "firId": "NZZO",
-      "firName": "NZZO AUCKLAND OCEANIC",
-      "receiptTime": "2026-12-01T01:40:54.610Z",
-      "validTimeFrom": 1796089200,
-      "validTimeTo": 1796103600,
-      "seriesId": "7",
-      "hazard": "TURB",
-      "qualifier": "SEV",
-      "base": 27000,
-      "top": 37000,
-      "geom": "AREA",
-      "coords": [
-        {
-          "lon": -172.167,
-          "lat": -31.833
-        },
-        {
-          "lon": -161.833,
-          "lat": -27.5
-        },
-        {
-          "lon": -160.833,
-          "lat": -28.167
-        },
-        {
-          "lon": -163.5,
-          "lat": -30.167
-        },
-        {
-          "lon": -166.833,
-          "lat": -31.5
-        },
-        {
-          "lon": -172.167,
-          "lat": -31.833
-        }
-      ],
-      "dir": "ESE",
-      "spd": "40",
-      "chng": "NC",
-      "rawSigmet": "WSPS21 NZKL 010139\nNZZO SIGMET 7 VALID 010140/010540 NZKL-\nNZZO AUCKLAND OCEANIC FIR SEV TURB FCST WI S3150 W17210 - S2730\nW16150 - S2810 W16050 - S3010 W16330 - S3130 W16650 - S3150 W17210\nFL270/370 MOV ESE 40KT NC="
-    },
-    {
-      "icaoId": "NZKL",
-      "firId": "NZZO",
-      "firName": "NZZO AUCKLAND OCEANIC",
-      "receiptTime": "2026-12-01T02:35:23.989Z",
-      "validTimeFrom": 1796092500,
-      "validTimeTo": 1796106900,
-      "seriesId": "9",
-      "hazard": "TURB",
-      "qualifier": "SEV",
-      "base": 25000,
-      "top": 32000,
-      "geom": "AREA",
-      "coords": [
-        {
-          "lon": -176.167,
-          "lat": -56.333
-        },
-        {
-          "lon": -169.667,
-          "lat": -59.5
-        },
-        {
-          "lon": -163.833,
-          "lat": -59.333
-        },
-        {
-          "lon": -156.833,
-          "lat": -57.167
-        },
-        {
-          "lon": -162.833,
-          "lat": -60.333
-        },
-        {
-          "lon": -171.667,
-          "lat": -60.167
-        },
-        {
-          "lon": -176.167,
-          "lat": -56.333
-        }
-      ],
-      "dir": "SE",
-      "spd": "30",
-      "chng": "NC",
-      "rawSigmet": "WSPS21 NZKL 010206\nNZZO SIGMET 9 VALID 010235/010635 NZKL-\nNZZO AUCKLAND OCEANIC FIR SEV TURB FCST WI S5620 W17610 - S5930\nW16940 - S5920 W16350 - S5710 W15650 - S6020 W16250 - S6010 W17140 -\nS5620 W17610 FL250/320 MOV SE 30KT NC="
-    },
-    {
-      "icaoId": "NZKL",
-      "firId": "NZZO",
-      "firName": "NZZO AUCKLAND OCEANIC",
-      "receiptTime": "2026-12-01T03:01:00.235Z",
-      "validTimeFrom": 1796094000,
-      "validTimeTo": 1796108400,
-      "seriesId": "11",
-      "hazard": "TS",
-      "qualifier": "EMBD",
-      "base": null,
-      "top": 50000,
-      "geom": "AREA",
-      "coords": [
-        {
-          "lon": -173.833,
-          "lat": -11.667
-        },
-        {
-          "lon": -172.333,
-          "lat": -12
-        },
-        {
-          "lon": -172.833,
-          "lat": -13.5
         },
         {
           "lon": -174.167,
-          "lat": -12.5
+          "lat": -36.833
         },
         {
-          "lon": -173.833,
-          "lat": -11.667
+          "lon": -172.5,
+          "lat": -36.667
+        },
+        {
+          "lon": -165.667,
+          "lat": -47.667
+        },
+        {
+          "lon": -172.167,
+          "lat": -47.333
+        },
+        {
+          "lon": -175.667,
+          "lat": -41.333
         }
       ],
-      "dir": "-",
-      "spd": "0",
+      "dir": "E",
+      "spd": "20",
       "chng": "NC",
-      "rawSigmet": "WSPS21 NZKL 010242\nNZZO SIGMET 11 VALID 010300/010700 NZKL-\nNZZO AUCKLAND OCEANIC FIR EMBD TS OBS WI S1140 W17350 - S1200 W17220\n- S1330 W17250 - S1230 W17410 - S1140 W17350 TOP FL500 STNR NC="
+      "rawSigmet": "WSPS21 NZKL 011923\nNZZO SIGMET 36 VALID 011933/012333 NZKL-\nNZZO AUCKLAND OCEANIC FIR SEV TURB FCST WI S4120 W17540 - S3650\nW17410 - S3640 W17230 - S4740 W16540 - S4720 W17210 - S4120 W17540\nFL260/410 MOV E 20KT NC="
+    },
+    {
+      "icaoId": "NZKL",
+      "firId": "NZZO",
+      "firName": "NZZO AUCKLAND OCEANIC",
+      "receiptTime": "2026-12-01T21:04:19.344Z",
+      "validTimeFrom": 1796159040,
+      "validTimeTo": 1796173440,
+      "seriesId": "37",
+      "hazard": "TURB",
+      "qualifier": "SEV",
+      "base": 26000,
+      "top": 39000,
+      "geom": "AREA",
+      "coords": [
+        {
+          "lon": -157.333,
+          "lat": -30
+        },
+        {
+          "lon": -156.167,
+          "lat": -31.167
+        },
+        {
+          "lon": -163.833,
+          "lat": -38
+        },
+        {
+          "lon": -165.333,
+          "lat": -37.333
+        },
+        {
+          "lon": -162.667,
+          "lat": -32.667
+        },
+        {
+          "lon": -157.333,
+          "lat": -30
+        }
+      ],
+      "dir": "E",
+      "spd": "35",
+      "chng": "NC",
+      "rawSigmet": "WSPS21 NZKL 012059\nNZZO SIGMET 37 VALID 012104/020104 NZKL-\nNZZO AUCKLAND OCEANIC FIR SEV TURB FCST WI S3000 W15720 - S3110\nW15610 - S3800 W16350 - S3720 W16520 - S3240 W16240 - S3000 W15720\nFL260/390 MOV E 35KT NC="
     },
     {
       "icaoId": "NZKL",
       "firId": "NZZC",
       "firName": "NZZC NEW ZEALAND",
-      "receiptTime": "2026-12-01T03:07:04.338Z",
-      "validTimeFrom": 1796094360,
-      "validTimeTo": 1796108760,
-      "seriesId": "11",
-      "hazard": "ICE",
+      "receiptTime": "2026-12-01T21:12:58.291Z",
+      "validTimeFrom": 1796159520,
+      "validTimeTo": 1796173920,
+      "seriesId": "35",
+      "hazard": "TURB",
       "qualifier": "SEV",
-      "base": 4000,
-      "top": 16000,
+      "base": 0,
+      "top": 12000,
       "geom": "AREA",
       "coords": [
         {
+          "lon": 167.5,
+          "lat": -47.5
+        },
+        {
+          "lon": 166.333,
+          "lat": -46
+        },
+        {
+          "lon": 168.167,
+          "lat": -44.5
+        },
+        {
+          "lon": 170.333,
+          "lat": -43.333
+        },
+        {
+          "lon": 171,
+          "lat": -44.5
+        },
+        {
+          "lon": 169.5,
+          "lat": -46.667
+        },
+        {
+          "lon": 167.5,
+          "lat": -47.5
+        }
+      ],
+      "dir": "-",
+      "spd": "0",
+      "chng": "NC",
+      "rawSigmet": "WSNZ21 NZKL 012108\nNZZC SIGMET 35 VALID 012112/020112 NZKL-\nNZZC NEW ZEALAND FIR SEV TURB FCST WI S4730 E16730 - S4600 E16620 -\nS4430 E16810 - S4320 E17020 - S4430 E17100 - S4640 E16930 - S4730\nE16730 SFC/FL120 STNR NC="
+    },
+    {
+      "icaoId": "NZKL",
+      "firId": "NZZC",
+      "firName": "NZZC NEW ZEALAND",
+      "receiptTime": "2026-12-01T21:23:54.363Z",
+      "validTimeFrom": 1796160180,
+      "validTimeTo": 1796174580,
+      "seriesId": "37",
+      "hazard": "ICE",
+      "qualifier": "SEV",
+      "base": 8000,
+      "top": 24000,
+      "geom": "AREA",
+      "coords": [
+        {
+          "lon": 171.333,
+          "lat": -45.833
+        },
+        {
+          "lon": 171,
+          "lat": -45.667
+        },
+        {
           "lon": 171.667,
+          "lat": -44
+        },
+        {
+          "lon": 172.833,
           "lat": -44.667
         },
         {
-          "lon": 170,
-          "lat": -44.667
-        },
-        {
-          "lon": 169.333,
-          "lat": -44.167
-        },
-        {
-          "lon": 171.5,
-          "lat": -43.167
-        },
-        {
-          "lon": 172.333,
-          "lat": -41.667
-        },
-        {
-          "lon": 176.333,
-          "lat": -41.833
-        },
-        {
-          "lon": 171.667,
-          "lat": -44.667
+          "lon": 171.333,
+          "lat": -45.833
         }
       ],
       "dir": "NE",
-      "spd": "15",
+      "spd": "20",
       "chng": "NC",
-      "rawSigmet": "WSNZ21 NZKL 010303\nNZZC SIGMET 11 VALID 010306/010706 NZKL-\nNZZC NEW ZEALAND FIR SEV ICE FCST WI S4440 E17140 - S4440 E17000 -\nS4410 E16920 - S4310 E17130 - S4140 E17220 - S4150 E17620 - S4440\nE17140 4000FT/FL160 MOV NE 15KT NC="
+      "rawSigmet": "WSNZ21 NZKL 012120\nNZZC SIGMET 37 VALID 012123/020123 NZKL-\nNZZC NEW ZEALAND FIR SEV ICE FCST WI S4550 E17120 - S4540 E17100 -\nS4400 E17140 - S4440 E17250 - S4550 E17120 8000FT/FL240 MOV NE 20KT\nNC="
+    },
+    {
+      "icaoId": "NZKL",
+      "firId": "NZZO",
+      "firName": "NZZO AUCKLAND OCEANIC",
+      "receiptTime": "2026-12-01T21:32:41.441Z",
+      "validTimeFrom": 1796160720,
+      "validTimeTo": 1796175120,
+      "seriesId": "39",
+      "hazard": "TURB",
+      "qualifier": "SEV",
+      "base": 27000,
+      "top": 40000,
+      "geom": "AREAS",
+      "coords": [
+        [
+          {
+            "lon": 180,
+            "lat": -28.812
+          },
+          {
+            "lon": 180,
+            "lat": -27.167
+          },
+          {
+            "lon": 174,
+            "lat": -25.167
+          },
+          {
+            "lon": 172.5,
+            "lat": -26
+          },
+          {
+            "lon": 180,
+            "lat": -28.812
+          }
+        ],
+        [
+          {
+            "lon": 180,
+            "lat": -28.812
+          },
+          {
+            "lon": 180,
+            "lat": -27.167
+          },
+          {
+            "lon": 181,
+            "lat": -27.5
+          },
+          {
+            "lon": 180.5,
+            "lat": -29
+          },
+          {
+            "lon": 180,
+            "lat": -28.812
+          }
+        ]
+      ],
+      "dir": "-",
+      "spd": "0",
+      "chng": "NC",
+      "rawSigmet": "WSPS21 NZKL 012129\nNZZO SIGMET 39 VALID 012132/020132 NZKL-\nNZZO AUCKLAND OCEANIC FIR SEV TURB FCST WI S2900 W17930 - S2600\nE17230 - S2510 E17400 - S2730 W17900 - S2900 W17930 FL270/400 STNR\nNC="
     }
   ],
   "forecast": {
-    "ZSPD": {
-      "error": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
-    },
-    "YBBN": {
-      "error": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
-    },
-    "OEJN": {
+    "WMKK": {
       "error": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
     },
     "VANM": {
       "error": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
     },
-    "ZGGG": {
-      "timezone": "Asia/Shanghai",
+    "YBBN": {
+      "error": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+    },
+    "ZSPD": {
+      "error": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+    },
+    "OEJN": {
+      "timezone": "Asia/Riyadh",
       "hourly": {
         "time": [
-          "2026-12-01T00:00",
-          "2026-12-01T01:00",
-          "2026-12-01T02:00",
-          "2026-12-01T03:00",
-          "2026-12-01T04:00",
-          "2026-12-01T05:00",
-          "2026-12-01T06:00",
-          "2026-12-01T07:00",
-          "2026-12-01T08:00",
-          "2026-12-01T09:00",
-          "2026-12-01T10:00",
-          "2026-12-01T11:00",
-          "2026-12-01T12:00",
-          "2026-12-01T13:00",
-          "2026-12-01T14:00",
-          "2026-12-01T15:00",
-          "2026-12-01T16:00",
-          "2026-12-01T17:00",
-          "2026-12-01T18:00",
-          "2026-12-01T19:00",
-          "2026-12-01T20:00",
-          "2026-12-01T21:00",
-          "2026-12-01T22:00",
-          "2026-12-01T23:00",
           "2026-12-02T00:00",
           "2026-12-02T01:00",
           "2026-12-02T02:00",
@@ -1679,100 +1631,136 @@
           "2026-12-03T20:00",
           "2026-12-03T21:00",
           "2026-12-03T22:00",
-          "2026-12-03T23:00"
+          "2026-12-03T23:00",
+          "2026-12-04T00:00",
+          "2026-12-04T01:00",
+          "2026-12-04T02:00",
+          "2026-12-04T03:00",
+          "2026-12-04T04:00",
+          "2026-12-04T05:00",
+          "2026-12-04T06:00",
+          "2026-12-04T07:00",
+          "2026-12-04T08:00",
+          "2026-12-04T09:00",
+          "2026-12-04T10:00",
+          "2026-12-04T11:00",
+          "2026-12-04T12:00",
+          "2026-12-04T13:00",
+          "2026-12-04T14:00",
+          "2026-12-04T15:00",
+          "2026-12-04T16:00",
+          "2026-12-04T17:00",
+          "2026-12-04T18:00",
+          "2026-12-04T19:00",
+          "2026-12-04T20:00",
+          "2026-12-04T21:00",
+          "2026-12-04T22:00",
+          "2026-12-04T23:00"
         ],
         "temperature_2m": [
-          18.8,
-          18.5,
-          18.7,
-          18.1,
-          17.8,
-          17.7,
-          17.4,
-          17.3,
-          18.6,
-          20.8,
-          22.7,
-          24.0,
-          24.6,
-          25.6,
-          26.7,
-          27.2,
-          26.5,
+          24.8,
+          24.2,
+          23.9,
+          23.7,
+          23.7,
+          23.8,
+          23.5,
+          23.6,
+          24.3,
           24.7,
-          22.9,
-          22.4,
-          21.6,
+          25.1,
+          25.9,
+          26.7,
+          26.6,
+          27.0,
+          26.8,
+          26.3,
+          25.7,
+          24.7,
+          24.1,
+          23.6,
+          23.1,
+          22.2,
+          21.7,
+          21.5,
+          21.3,
+          21.1,
+          20.8,
+          20.4,
+          20.0,
+          19.7,
+          19.4,
+          20.4,
+          22.6,
+          24.6,
+          26.3,
+          27.5,
+          28.2,
+          28.4,
+          28.0,
+          27.1,
+          25.9,
+          24.7,
+          24.1,
+          23.6,
+          23.4,
+          23.0,
+          22.2,
+          21.3,
+          21.0,
+          21.0,
+          21.1,
           21.0,
           20.6,
-          20.3,
-          19.9,
-          19.5,
-          18.9,
-          18.6,
-          18.4,
-          18.1,
-          17.9,
-          17.6,
-          18.9,
-          20.7,
-          22.5,
-          23.9,
-          24.8,
-          25.3,
-          25.1,
-          25.4,
-          25.3,
-          24.9,
-          23.3,
-          22.7,
-          22.2,
-          21.6,
-          21.1,
           20.6,
           20.6,
-          20.2,
-          19.8,
-          19.5,
-          19.3,
-          19.0,
-          18.6,
-          18.3,
-          19.8,
-          22.4,
-          24.5,
-          26.1,
+          22.1,
+          24.6,
           27.2,
-          28.0,
-          28.5,
-          28.8,
-          28.3,
+          29.2,
+          30.7,
+          31.6,
+          31.1,
+          30.0,
+          29.0,
+          28.2,
+          27.2,
           26.7,
+          26.1,
+          25.7,
           25.3,
-          24.4,
-          23.5,
-          23.1,
-          22.6,
-          22.0
+          24.9
         ],
         "weather_code": [
+          51,
+          2,
+          1,
+          3,
+          2,
           1,
           1,
-          1,
-          0,
-          0,
-          0,
-          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          3,
           2,
           3,
           2,
           1,
           1,
-          1,
-          1,
-          2,
-          2,
-          1,
           0,
           0,
           0,
@@ -1785,65 +1773,53 @@
           0,
           0,
           1,
-          1,
-          2,
-          2,
+          0,
           0,
           1,
           0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           1,
           1,
-          2,
-          2,
-          2,
-          3,
-          3,
-          3,
-          3,
-          3,
-          3,
-          3,
-          3,
-          3,
-          3,
-          3,
-          3,
-          3,
-          3,
           1,
           0,
           0,
-          2,
-          2,
-          2,
-          1,
-          2,
-          3,
-          1,
-          1,
-          2,
-          3,
-          1,
-          2,
           0,
-          2,
-          3
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "precipitation_probability": [
-          0,
-          1,
-          2,
+          41,
+          45,
+          51,
+          53,
+          49,
+          42,
+          33,
+          23,
+          12,
           4,
-          7,
-          10,
-          13,
-          15,
-          16,
-          14,
-          11,
-          8,
-          5,
-          2,
+          1,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -1906,39 +1882,39 @@
       },
       "daily": {
         "time": [
-          "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ],
         "weather_code": [
+          51,
           3,
-          3,
-          3
+          1
         ],
         "temperature_2m_max": [
-          27.3,
-          25.4,
-          28.8
+          27.0,
+          28.4,
+          31.6
         ],
         "temperature_2m_min": [
-          17.2,
-          17.6,
-          18.3
+          21.5,
+          19.3,
+          20.5
         ],
         "precipitation_probability_max": [
-          16,
+          53,
           0,
           0
         ],
         "sunrise": [
-          "2026-12-01T06:51",
-          "2026-12-02T06:52",
-          "2026-12-03T06:53"
+          "2026-12-02T06:45",
+          "2026-12-03T06:46",
+          "2026-12-04T06:46"
         ],
         "sunset": [
-          "2026-12-01T17:40",
-          "2026-12-02T17:40",
-          "2026-12-03T17:40"
+          "2026-12-02T17:39",
+          "2026-12-03T17:39",
+          "2026-12-04T17:39"
         ]
       }
     },
@@ -1946,30 +1922,6 @@
       "timezone": "Asia/Tokyo",
       "hourly": {
         "time": [
-          "2026-12-01T00:00",
-          "2026-12-01T01:00",
-          "2026-12-01T02:00",
-          "2026-12-01T03:00",
-          "2026-12-01T04:00",
-          "2026-12-01T05:00",
-          "2026-12-01T06:00",
-          "2026-12-01T07:00",
-          "2026-12-01T08:00",
-          "2026-12-01T09:00",
-          "2026-12-01T10:00",
-          "2026-12-01T11:00",
-          "2026-12-01T12:00",
-          "2026-12-01T13:00",
-          "2026-12-01T14:00",
-          "2026-12-01T15:00",
-          "2026-12-01T16:00",
-          "2026-12-01T17:00",
-          "2026-12-01T18:00",
-          "2026-12-01T19:00",
-          "2026-12-01T20:00",
-          "2026-12-01T21:00",
-          "2026-12-01T22:00",
-          "2026-12-01T23:00",
           "2026-12-02T00:00",
           "2026-12-02T01:00",
           "2026-12-02T02:00",
@@ -2017,81 +1969,105 @@
           "2026-12-03T20:00",
           "2026-12-03T21:00",
           "2026-12-03T22:00",
-          "2026-12-03T23:00"
+          "2026-12-03T23:00",
+          "2026-12-04T00:00",
+          "2026-12-04T01:00",
+          "2026-12-04T02:00",
+          "2026-12-04T03:00",
+          "2026-12-04T04:00",
+          "2026-12-04T05:00",
+          "2026-12-04T06:00",
+          "2026-12-04T07:00",
+          "2026-12-04T08:00",
+          "2026-12-04T09:00",
+          "2026-12-04T10:00",
+          "2026-12-04T11:00",
+          "2026-12-04T12:00",
+          "2026-12-04T13:00",
+          "2026-12-04T14:00",
+          "2026-12-04T15:00",
+          "2026-12-04T16:00",
+          "2026-12-04T17:00",
+          "2026-12-04T18:00",
+          "2026-12-04T19:00",
+          "2026-12-04T20:00",
+          "2026-12-04T21:00",
+          "2026-12-04T22:00",
+          "2026-12-04T23:00"
         ],
         "temperature_2m": [
-          15.7,
-          15.5,
-          15.5,
-          15.5,
-          15.8,
-          15.9,
-          15.3,
-          15.4,
-          15.9,
-          16.8,
-          17.6,
-          18.0,
-          17.8,
-          17.6,
-          17.6,
-          17.7,
-          17.9,
-          17.9,
-          17.7,
-          17.5,
-          17.4,
-          17.3,
-          17.0,
-          16.1,
-          15.8,
-          15.6,
-          15.4,
-          15.1,
-          14.9,
-          14.7,
-          14.5,
-          14.2,
-          14.0,
-          13.8,
-          14.0,
-          14.3,
-          14.7,
-          15.4,
-          16.0,
-          16.5,
-          16.7,
-          16.8,
           17.0,
           17.1,
-          16.9,
-          16.6,
-          16.2,
           16.3,
-          16.6,
-          16.8,
-          16.9,
+          15.9,
+          15.8,
+          15.5,
+          15.2,
+          15.0,
+          14.6,
+          14.5,
+          14.5,
+          14.5,
+          14.6,
+          14.8,
+          15.2,
+          15.7,
+          16.0,
+          16.2,
+          16.4,
+          16.7,
           16.9,
           16.4,
+          15.8,
+          15.7,
+          15.9,
+          16.1,
           16.2,
+          15.9,
+          15.3,
+          15.0,
+          15.1,
+          15.4,
           16.2,
-          16.4,
+          17.1,
+          18.0,
+          18.3,
+          18.9,
+          19.6,
+          19.3,
+          19.2,
+          18.8,
           17.2,
+          17.3,
           17.4,
-          17.9,
-          18.2,
-          18.2,
-          18.5,
-          18.1,
-          18.2,
-          18.5,
+          17.6,
           17.7,
-          16.3,
-          16.4,
-          16.8,
+          17.2,
           16.7,
-          16.7,
-          15.7
+          15.9,
+          15.2,
+          14.3,
+          13.8,
+          13.4,
+          13.0,
+          12.6,
+          12.3,
+          12.0,
+          11.9,
+          11.8,
+          11.9,
+          12.1,
+          12.4,
+          12.7,
+          13.1,
+          13.5,
+          13.8,
+          14.0,
+          14.0,
+          13.9,
+          13.7,
+          13.5,
+          13.1
         ],
         "weather_code": [
           0,
@@ -2102,29 +2078,6 @@
           0,
           0,
           0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
           0,
           0,
           0,
@@ -2137,35 +2090,58 @@
           0,
           0,
           1,
-          0,
-          0,
           1,
-          2,
+          1,
+          0,
           1,
           1,
           1,
           2,
           2,
-          2,
-          2,
-          51,
           1,
           1,
-          2,
-          2,
-          2,
-          2,
-          51,
-          51,
-          53,
-          51,
+          1,
+          1,
+          1,
+          1,
+          1,
           1,
           3,
           2,
-          1,
-          1,
           51,
-          53
+          2,
+          53,
+          61,
+          53,
+          61,
+          53,
+          1,
+          53,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "precipitation_probability": [
           0,
@@ -2192,91 +2168,91 @@
           0,
           0,
           0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          4,
+          2,
           9,
+          19,
+          25,
+          23,
+          18,
           12,
-          11,
-          8,
           6,
+          1,
+          0,
           7,
-          8,
-          10,
-          11,
-          11,
-          14,
-          20,
-          28,
-          37,
-          50,
-          64,
-          71,
-          66,
-          55,
+          18,
+          29,
+          38,
           47,
-          49,
-          54
+          55,
+          65,
+          74,
+          78,
+          70,
+          57,
+          47,
+          48,
+          53,
+          53,
+          42,
+          25,
+          12,
+          5,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ]
       },
       "daily": {
         "time": [
-          "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ],
         "weather_code": [
           1,
-          2,
-          53
+          61,
+          1
         ],
         "temperature_2m_max": [
-          18.0,
-          17.1,
-          19.3
+          17.2,
+          19.7,
+          15.9
         ],
         "temperature_2m_min": [
-          15.3,
-          13.8,
-          14.2
+          14.5,
+          15.0,
+          11.8
         ],
         "precipitation_probability_max": [
           0,
-          0,
-          71
+          78,
+          53
         ],
         "sunrise": [
-          "2026-12-01T06:46",
           "2026-12-02T06:47",
-          "2026-12-03T06:48"
+          "2026-12-03T06:48",
+          "2026-12-04T06:49"
         ],
         "sunset": [
-          "2026-12-01T16:48",
           "2026-12-02T16:48",
-          "2026-12-03T16:48"
+          "2026-12-03T16:48",
+          "2026-12-04T16:48"
         ]
       }
     },
@@ -2284,30 +2260,6 @@
       "timezone": "Pacific/Auckland",
       "hourly": {
         "time": [
-          "2026-12-01T00:00",
-          "2026-12-01T01:00",
-          "2026-12-01T02:00",
-          "2026-12-01T03:00",
-          "2026-12-01T04:00",
-          "2026-12-01T05:00",
-          "2026-12-01T06:00",
-          "2026-12-01T07:00",
-          "2026-12-01T08:00",
-          "2026-12-01T09:00",
-          "2026-12-01T10:00",
-          "2026-12-01T11:00",
-          "2026-12-01T12:00",
-          "2026-12-01T13:00",
-          "2026-12-01T14:00",
-          "2026-12-01T15:00",
-          "2026-12-01T16:00",
-          "2026-12-01T17:00",
-          "2026-12-01T18:00",
-          "2026-12-01T19:00",
-          "2026-12-01T20:00",
-          "2026-12-01T21:00",
-          "2026-12-01T22:00",
-          "2026-12-01T23:00",
           "2026-12-02T00:00",
           "2026-12-02T01:00",
           "2026-12-02T02:00",
@@ -2355,177 +2307,204 @@
           "2026-12-03T20:00",
           "2026-12-03T21:00",
           "2026-12-03T22:00",
-          "2026-12-03T23:00"
+          "2026-12-03T23:00",
+          "2026-12-04T00:00",
+          "2026-12-04T01:00",
+          "2026-12-04T02:00",
+          "2026-12-04T03:00",
+          "2026-12-04T04:00",
+          "2026-12-04T05:00",
+          "2026-12-04T06:00",
+          "2026-12-04T07:00",
+          "2026-12-04T08:00",
+          "2026-12-04T09:00",
+          "2026-12-04T10:00",
+          "2026-12-04T11:00",
+          "2026-12-04T12:00",
+          "2026-12-04T13:00",
+          "2026-12-04T14:00",
+          "2026-12-04T15:00",
+          "2026-12-04T16:00",
+          "2026-12-04T17:00",
+          "2026-12-04T18:00",
+          "2026-12-04T19:00",
+          "2026-12-04T20:00",
+          "2026-12-04T21:00",
+          "2026-12-04T22:00",
+          "2026-12-04T23:00"
         ],
         "temperature_2m": [
-          19.2,
-          18.9,
-          18.9,
-          19.0,
-          18.5,
-          18.5,
-          18.7,
-          19.0,
-          18.9,
-          18.5,
-          16.6,
-          17.0,
-          17.7,
-          20.1,
-          19.3,
-          18.5,
-          19.0,
-          18.4,
-          17.6,
-          16.6,
-          15.8,
-          15.4,
-          15.2,
           15.0,
-          14.9,
-          14.5,
-          14.5,
-          14.4,
-          14.4,
-          14.2,
-          14.2,
-          14.5,
-          15.5,
-          16.1,
-          16.6,
-          17.2,
-          17.6,
-          17.9,
-          18.0,
-          18.0,
-          17.6,
-          17.3,
-          17.1,
-          16.8,
-          16.3,
-          16.2,
-          16.2,
-          16.0,
-          15.7,
-          15.9,
-          15.3,
+          14.8,
+          14.7,
+          14.6,
           14.5,
           14.4,
           14.3,
-          14.8,
-          16.1,
-          17.8,
-          18.2,
-          18.5,
-          19.0,
-          19.4,
-          20.0,
-          19.7,
-          20.1,
-          20.0,
-          19.7,
-          19.1,
-          18.7,
-          17.9,
+          14.7,
+          15.6,
+          16.4,
           17.0,
-          16.8,
-          16.6
+          17.5,
+          17.9,
+          18.1,
+          18.3,
+          18.3,
+          18.3,
+          17.8,
+          17.3,
+          17.0,
+          16.6,
+          16.1,
+          16.1,
+          15.9,
+          15.7,
+          15.3,
+          14.7,
+          14.2,
+          14.7,
+          15.3,
+          15.5,
+          16.1,
+          17.6,
+          18.7,
+          19.3,
+          20.0,
+          20.4,
+          20.6,
+          21.0,
+          20.9,
+          20.2,
+          20.1,
+          19.5,
+          18.9,
+          18.3,
+          17.5,
+          17.2,
+          17.0,
+          16.7,
+          16.4,
+          16.3,
+          16.5,
+          16.4,
+          16.4,
+          16.4,
+          17.1,
+          18.6,
+          19.7,
+          20.5,
+          21.1,
+          21.8,
+          22.1,
+          22.3,
+          22.2,
+          21.8,
+          21.6,
+          20.7,
+          19.9,
+          19.0,
+          18.1,
+          17.5,
+          17.2
         ],
         "weather_code": [
-          3,
-          3,
-          3,
-          3,
-          2,
-          3,
-          3,
-          51,
-          80,
-          95,
-          81,
-          61,
-          53,
-          51,
-          51,
-          51,
           0,
           0,
           0,
+          1,
+          1,
+          51,
+          51,
           1,
           51,
           0,
           1,
-          0,
           1,
+          1,
+          1,
+          1,
+          2,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          3,
+          2,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
           51,
-          51,
+          3,
+          3,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
           0,
           0,
           1,
           1,
-          0,
-          1,
-          2,
-          2,
-          1,
-          2,
-          1,
-          3,
-          3,
-          3,
-          3,
-          2,
-          2,
-          3,
-          2,
-          3,
           1,
           2,
           3,
-          0,
-          1,
-          1,
-          1,
-          1,
           2,
-          3,
-          3,
-          3,
-          3,
-          3,
-          3,
+          2,
+          2,
           3,
           3,
           3,
           2,
           1,
-          1,
-          0,
           0,
           0,
           0
         ],
         "precipitation_probability": [
-          14,
-          2,
-          10,
-          28,
-          43,
-          49,
-          53,
-          59,
-          72,
-          89,
-          100,
-          100,
-          100,
-          98,
-          97,
-          94,
-          84,
-          59,
-          26,
-          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -2562,16 +2541,13 @@
           0,
           0,
           0,
-          0,
-          0,
-          0,
+          1,
           2,
-          5,
-          6,
-          5,
-          4,
+          2,
           2,
           1,
+          0,
+          0,
           0,
           0,
           0,
@@ -2582,70 +2558,46 @@
       },
       "daily": {
         "time": [
-          "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ],
         "weather_code": [
-          95,
+          51,
           51,
           3
         ],
         "temperature_2m_max": [
-          20.1,
-          18.0,
-          20.1
+          18.4,
+          21.1,
+          22.3
         ],
         "temperature_2m_min": [
-          14.9,
           14.2,
-          14.2
+          14.2,
+          16.3
         ],
         "precipitation_probability_max": [
-          100,
+          0,
           2,
-          6
+          2
         ],
         "sunrise": [
-          "2026-12-01T05:55",
           "2026-12-02T05:55",
-          "2026-12-03T05:54"
+          "2026-12-03T05:54",
+          "2026-12-04T05:54"
         ],
         "sunset": [
-          "2026-12-01T20:24",
           "2026-12-02T20:25",
-          "2026-12-03T20:26"
+          "2026-12-03T20:26",
+          "2026-12-04T20:27"
         ]
       }
     },
-    "WMKK": {
-      "timezone": "Asia/Kuala_Lumpur",
+    "ZGGG": {
+      "timezone": "Asia/Shanghai",
       "hourly": {
         "time": [
-          "2026-12-01T00:00",
-          "2026-12-01T01:00",
-          "2026-12-01T02:00",
-          "2026-12-01T03:00",
-          "2026-12-01T04:00",
-          "2026-12-01T05:00",
-          "2026-12-01T06:00",
-          "2026-12-01T07:00",
-          "2026-12-01T08:00",
-          "2026-12-01T09:00",
-          "2026-12-01T10:00",
-          "2026-12-01T11:00",
-          "2026-12-01T12:00",
-          "2026-12-01T13:00",
-          "2026-12-01T14:00",
-          "2026-12-01T15:00",
-          "2026-12-01T16:00",
-          "2026-12-01T17:00",
-          "2026-12-01T18:00",
-          "2026-12-01T19:00",
-          "2026-12-01T20:00",
-          "2026-12-01T21:00",
-          "2026-12-01T22:00",
-          "2026-12-01T23:00",
           "2026-12-02T00:00",
           "2026-12-02T01:00",
           "2026-12-02T02:00",
@@ -2693,266 +2645,290 @@
           "2026-12-03T20:00",
           "2026-12-03T21:00",
           "2026-12-03T22:00",
-          "2026-12-03T23:00"
+          "2026-12-03T23:00",
+          "2026-12-04T00:00",
+          "2026-12-04T01:00",
+          "2026-12-04T02:00",
+          "2026-12-04T03:00",
+          "2026-12-04T04:00",
+          "2026-12-04T05:00",
+          "2026-12-04T06:00",
+          "2026-12-04T07:00",
+          "2026-12-04T08:00",
+          "2026-12-04T09:00",
+          "2026-12-04T10:00",
+          "2026-12-04T11:00",
+          "2026-12-04T12:00",
+          "2026-12-04T13:00",
+          "2026-12-04T14:00",
+          "2026-12-04T15:00",
+          "2026-12-04T16:00",
+          "2026-12-04T17:00",
+          "2026-12-04T18:00",
+          "2026-12-04T19:00",
+          "2026-12-04T20:00",
+          "2026-12-04T21:00",
+          "2026-12-04T22:00",
+          "2026-12-04T23:00"
         ],
         "temperature_2m": [
-          25.4,
+          20.0,
+          19.5,
+          19.1,
+          18.8,
+          18.3,
+          18.2,
+          18.0,
+          17.7,
+          19.0,
+          21.0,
+          22.8,
+          24.1,
           25.2,
-          25.0,
-          24.7,
-          24.4,
-          24.4,
-          24.2,
-          24.3,
-          24.8,
-          26.2,
-          27.5,
-          28.9,
-          29.4,
-          30.2,
-          30.7,
-          29.2,
-          25.4,
-          25.1,
-          25.0,
-          24.6,
-          24.1,
-          24.1,
-          24.2,
-          24.3,
-          24.2,
-          24.0,
-          24.0,
-          24.1,
-          24.0,
-          23.9,
-          23.6,
+          26.1,
+          26.4,
+          26.7,
+          26.8,
+          25.6,
           23.5,
+          22.1,
+          21.3,
+          21.1,
+          20.8,
+          20.6,
+          20.3,
+          20.3,
+          20.1,
+          19.6,
+          19.1,
+          18.7,
+          18.4,
+          18.0,
+          19.4,
+          22.0,
           24.3,
-          26.1,
-          28.0,
-          29.2,
-          30.3,
-          31.7,
-          31.9,
-          32.0,
-          31.2,
-          29.9,
-          26.6,
-          26.1,
-          25.2,
-          24.6,
-          24.5,
-          24.6,
-          24.5,
-          24.2,
-          24.0,
-          23.9,
-          23.8,
-          23.7,
-          23.6,
-          23.6,
-          24.3,
-          26.2,
-          28.2,
-          29.7,
-          30.9,
-          31.7,
-          28.0,
-          27.4,
+          25.8,
+          27.0,
+          27.8,
           28.3,
-          28.6,
+          28.4,
           27.9,
-          26.5,
-          25.9,
-          25.5,
+          26.8,
+          24.9,
+          24.4,
+          23.6,
+          22.8,
+          22.3,
+          21.7,
+          20.9,
+          20.7,
+          20.1,
+          19.9,
+          19.8,
+          20.0,
+          20.2,
+          19.6,
+          20.8,
+          22.6,
+          24.6,
+          26.1,
+          27.4,
+          28.5,
+          27.5,
+          27.9,
+          27.1,
+          26.4,
           25.3,
-          25.0
+          24.5,
+          23.5,
+          23.2,
+          22.9,
+          23.1
         ],
         "weather_code": [
-          45,
-          45,
-          45,
-          45,
-          45,
-          45,
-          45,
-          45,
-          3,
-          51,
-          51,
-          51,
-          51,
-          51,
-          51,
-          80,
-          95,
-          81,
-          80,
-          55,
-          53,
-          55,
-          51,
-          45,
-          45,
-          45,
-          45,
-          45,
-          45,
-          45,
-          45,
-          45,
-          45,
-          45,
-          3,
-          51,
-          51,
-          51,
-          51,
-          51,
-          53,
-          53,
-          53,
-          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
           2,
+          2,
+          1,
+          1,
           1,
           1,
           3,
           3,
-          45,
-          45,
-          45,
-          45,
-          45,
-          3,
-          45,
           3,
           3,
+          2,
+          2,
           2,
           3,
           3,
           3,
-          53,
-          80,
-          53,
-          51,
-          51,
           3,
           3,
           3,
           3,
-          3
+          3,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          3,
+          3,
+          2,
+          2,
+          2,
+          1,
+          0,
+          1,
+          1,
+          3,
+          3,
+          3,
+          2,
+          2,
+          0,
+          0,
+          0,
+          1,
+          3,
+          2
         ],
         "precipitation_probability": [
-          9,
-          6,
-          6,
-          13,
-          24,
-          33,
-          38,
-          40,
-          41,
-          39,
-          36,
-          37,
-          48,
-          63,
-          76,
-          85,
-          92,
-          96,
-          96,
-          94,
-          88,
-          77,
-          64,
-          51,
-          41,
-          32,
-          25,
-          19,
-          14,
-          10,
-          7,
-          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
           2,
+          2,
+          2,
+          1,
           0,
           0,
           0,
-          21,
-          50,
-          73,
-          85,
-          90,
-          94,
-          97,
-          97,
-          94,
-          86,
-          73,
-          61,
-          49,
-          36,
-          25,
-          17,
-          11,
+          0,
+          0,
+          1,
+          2,
+          5,
           8,
+          10,
           9,
-          12,
-          14,
-          12,
-          8,
-          12,
-          30,
-          54,
-          75,
-          88,
-          97,
-          100,
-          94,
-          83,
-          69,
-          52,
-          32,
-          20
+          6,
+          6
         ]
       },
       "daily": {
         "time": [
-          "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ],
         "weather_code": [
-          95,
-          53,
-          80
+          3,
+          3,
+          3
         ],
         "temperature_2m_max": [
-          30.8,
-          32.8,
-          31.7
+          26.8,
+          28.4,
+          28.5
         ],
         "temperature_2m_min": [
-          24.0,
-          23.5,
-          23.6
+          17.7,
+          18.1,
+          19.7
         ],
         "precipitation_probability_max": [
-          96,
-          97,
-          100
+          0,
+          0,
+          10
         ],
         "sunrise": [
-          "2026-12-01T07:02",
-          "2026-12-02T07:03",
-          "2026-12-03T07:03"
+          "2026-12-02T06:52",
+          "2026-12-03T06:53",
+          "2026-12-04T06:53"
         ],
         "sunset": [
-          "2026-12-01T19:01",
-          "2026-12-02T19:01",
-          "2026-12-03T19:02"
+          "2026-12-02T17:40",
+          "2026-12-03T17:40",
+          "2026-12-04T17:40"
         ]
       }
     }
