@@ -361,49 +361,18 @@ table.roster-view tr.rv-today td { background: #eefcf3; }
   Today/Tomorrow, current rotation and duty/flight time recompute every time this page loads. Weather/SIGMET come from data.json, refreshed every ~30min by a GitHub Action. Roster is fetched live from Supabase — <a href="upload.html" style="color:#9ca3af">upload a new roster</a> when a new month is published; other months stay live.
 </div>
 
+<script src="duty-core.js"></script>
 <script>
+// Duty, FDP and FTL logic lives in duty-core.js (shared with the next-duty function).
+const {
+  TZ_OFFSETS, tzOffset, toUTC, isDeadhead, logsFlightTime, computeDuties,
+  localMinutesOfDay, getFDPLimitMs, pctTag, tagLabel,
+} = DutyCore;
+function computeLegs(){ return DutyCore.computeLegs(ROSTER); }
+
 // Filled from Supabase after the passcode check; empty until then.
 let ROSTER = {pilot: null, month: "", legs: [], standby: [], days_off: []};
 
-// Standard (non-DST) offsets. tzOffset() adds +1 for daylight saving:
-// SYD/MEL/ADL first Sun Oct - first Sun Apr; AKL last Sun Sep - first Sun Apr;
-// LHR/CDG/FRA/AMS/ZRH/MUC last Sun Mar - last Sun Oct.
-const TZ_OFFSETS = {
-  KUL:8, KCH:8, CAN:8, PVG:8, PEK:8, PKX:8, CTU:8, XIY:8, HKG:8, TPE:8, PER:8,
-  SYD:10, MEL:10, BNE:10,
-  ADL:9.5,
-  KIX:9, NRT:9, HND:9, NGO:9, ICN:9,
-  BKK:7, CGK:7,
-  DPS:8,
-  DEL:5.5, BOM:5.5, NMI:5.5,
-  AKL:12,
-  DXB:4, DOH:3, JED:3,
-  LHR:0, CDG:1, FRA:1, AMS:1, ZRH:1, MUC:1,
-};
-const AU_DST = new Set(['SYD','MEL','ADL']);
-const NZ_DST = new Set(['AKL']);
-const EU_DST = new Set(['LHR','CDG','FRA','AMS','ZRH','MUC']);
-// Day of month of the first (n=1) or last (n=-1) Sunday of a 0-based month.
-function sundayOf(y, m, n){
-  if(n > 0) return 1 + (7 - new Date(Date.UTC(y,m,1)).getUTCDay()) % 7;
-  const last = new Date(Date.UTC(y,m+1,0));
-  return last.getUTCDate() - last.getUTCDay();
-}
-// UTC offset in hours for a station at a given instant (ms). Transition-hour precision is not needed.
-function tzOffset(station, ms){
-  const base = TZ_OFFSETS[station];
-  const y = new Date(ms).getUTCFullYear();
-  if(AU_DST.has(station)){
-    return base + ((ms >= Date.UTC(y,9,sundayOf(y,9,1)) || ms < Date.UTC(y,3,sundayOf(y,3,1))) ? 1 : 0);
-  }
-  if(NZ_DST.has(station)){
-    return base + ((ms >= Date.UTC(y,8,sundayOf(y,8,-1)) || ms < Date.UTC(y,3,sundayOf(y,3,1))) ? 1 : 0);
-  }
-  if(EU_DST.has(station)){
-    return base + ((ms >= Date.UTC(y,2,sundayOf(y,2,-1),1) && ms < Date.UTC(y,9,sundayOf(y,9,-1),1)) ? 1 : 0);
-  }
-  return base;
-}
 const IATA_TO_ICAO = {
   KUL:"WMKK", KCH:"WBGG", SYD:"YSSY", MEL:"YMML", PER:"YPPH", ADL:"YPAD", BNE:"YBBN",
   KIX:"RJBB", NRT:"RJAA", HND:"RJTT", NGO:"RJGG",
@@ -513,10 +482,6 @@ const FIR_BOXES = {
   LSAS: [ 45,  50,   5,  12],  // Switzerland
 };
 
-const REPORT_BUFFER_MIN_HOME = 75;
-const REPORT_BUFFER_MIN_AWAY = 60;
-const DEBRIEF_BUFFER_MIN = 45;
-function reportBufferMin(depAirport){ return depAirport === 'KUL' ? REPORT_BUFFER_MIN_HOME : REPORT_BUFFER_MIN_AWAY; }
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
 const WX_CODES = {
@@ -583,12 +548,6 @@ function addDays(dateStr, n){
   dt.setUTCDate(dt.getUTCDate()+n);
   return `${dt.getUTCFullYear()}-${pad(dt.getUTCMonth()+1)}-${pad(dt.getUTCDate())}`;
 }
-function toUTC(dateStr, timeStr, station){
-  const [y,m,d] = dateStr.split('-').map(Number);
-  const [hh,mi] = timeStr.split(':').map(Number);
-  const localMs = Date.UTC(y,m-1,d,hh,mi);
-  return new Date(localMs - tzOffset(station, localMs)*3600000);
-}
 function fmtHM(ms){
   const sign = ms < 0 ? '-' : '';
   ms = Math.abs(ms);
@@ -601,60 +560,6 @@ function fmtLocal(dtUTC, station){
 }
 function fmtUTCTime(dt){ return `${pad(dt.getUTCHours())}:${pad(dt.getUTCMinutes())}Z`; }
 
-function computeLegs(){
-  const legs = ROSTER.legs.map(leg => {
-    const depUTC = toUTC(leg.dep_date, leg.dep_time, leg.dep_airport);
-    const arrUTC = toUTC(leg.arr_date, leg.arr_time, leg.arr_airport);
-    const block = arrUTC - depUTC;
-    const reportUTC = new Date(depUTC.getTime() - reportBufferMin(leg.dep_airport)*60000);
-    const releaseUTC = new Date(arrUTC.getTime() + DEBRIEF_BUFFER_MIN*60000);
-    const duty = releaseUTC - reportUTC;
-    return {...leg, depUTC, arrUTC, block, reportUTC, releaseUTC, duty, deadhead: isDeadhead(leg), logsFT: logsFlightTime(leg)};
-  });
-  return legs;
-}
-
-// Positioning (deadhead, work type PS): duty time, but not flight time or an FDP sector.
-function isDeadhead(leg){ return leg.deadhead === true || leg.work_type === 'PS' || /^DH\s?\d/i.test(leg.flight || ''); }
-// Flight time is logged only at the controls: not when positioning, and not as
-// safety pilot (work type SFP), which is still a working FDP sector.
-function logsFlightTime(leg){ return !isDeadhead(leg) && leg.work_type !== 'SFP' && leg.logs_flight_time !== false; }
-
-// Legs separated by less than this ground time belong to one duty period (turnarounds,
-// multi-sector days). Any genuine rest period is far longer.
-const MAX_SAME_DUTY_GROUND_MIN = 6*60;
-
-function computeDuties(legs){
-  const sorted = [...legs].sort((a,b)=> a.depUTC - b.depUTC);
-  const duties = [];
-  for(const l of sorted){
-    const cur = duties[duties.length-1];
-    if(cur && l.depUTC - cur.legs[cur.legs.length-1].arrUTC <= MAX_SAME_DUTY_GROUND_MIN*60000) cur.legs.push(l);
-    else duties.push({legs:[l]});
-  }
-  for(const d of duties){
-    const first = d.legs[0], last = d.legs[d.legs.length-1];
-    const operating = d.legs.filter(l => !l.deadhead);
-    d.dep_date = first.dep_date;
-    d.flight = d.legs.map(l => l.flight).join(' / ');
-    d.route = [first.dep_airport, ...d.legs.map(l => l.arr_airport)].join(' → ');
-    d.reportUTC = first.reportUTC;
-    d.releaseUTC = last.releaseUTC;
-    d.report_airport = first.dep_airport;
-    d.release_airport = last.arr_airport;
-    d.duty = d.releaseUTC - d.reportUTC;
-    d.block = operating.filter(l => l.logsFT).reduce((t,l) => t + l.block, 0);
-    d.deadheadBlock = d.legs.filter(l => l.deadhead).reduce((t,l) => t + l.block, 0);
-    d.noFtBlock = operating.filter(l => !l.logsFT).reduce((t,l) => t + l.block, 0);
-    d.sectors = operating.length;
-    // FDP ends at release after the last operating sector; positioning after it is duty only.
-    d.fdp = operating.length ? operating[operating.length-1].releaseUTC - d.reportUTC : 0;
-  }
-  for(let i=0;i<duties.length;i++){
-    duties[i].restAfter = i < duties.length-1 ? duties[i+1].reportUTC - duties[i].releaseUTC : null;
-  }
-  return duties;
-}
 
 function describeToday(dateStr, legs){
   let leg = legs.find(l => l.dep_date === dateStr);
@@ -765,9 +670,6 @@ function classify(raw){
   if(/\bFG\b|FZFG|LIFR|\b0\/0\b/.test(r)) return 'alert';
   if(/\bTS\b|CB|SHRA|SH|G\d{2}KT|BKN00[0-3]|OVC00[0-3]|FG/.test(r)) return 'watch';
   return 'ok';
-}
-function tagLabel(cls){
-  return cls === 'alert' ? 'Alert' : (cls === 'watch' ? 'Watch' : 'OK');
 }
 
 function gcPoint(lat1, lon1, lat2, lon2, f){
@@ -920,27 +822,6 @@ function renderAll(){
       }).join('')
     : `<tr><td colspan="8">No upcoming legs found in the loaded roster.</td></tr>`;
 
-  const FDP_TABLE_A_HOURS = [
-    {label:'0600-0759', test:m=> m>=360 && m<=479,  limits:[13,12.25,11.5,10.75,10,9.5,9,9]},
-    {label:'0800-1259', test:m=> m>=480 && m<=779,  limits:[14,13.25,12.5,11.75,11,10.5,10,9.5]},
-    {label:'1300-1759', test:m=> m>=780 && m<=1079, limits:[13,12.25,11.5,10.75,10,9.5,9,9]},
-    {label:'1800-2159', test:m=> m>=1080 && m<=1319,limits:[12,11.25,10.5,9.75,9,9,9,9]},
-    {label:'2200-0559', test:m=> m>=1320 || m<360,  limits:[11,10.25,9.5,9,9,9,9,9]},
-  ];
-  function localMinutesOfDay(dtUTC, station){
-    const local = new Date(dtUTC.getTime() + tzOffset(station, dtUTC.getTime())*3600000);
-    return local.getUTCHours()*60 + local.getUTCMinutes();
-  }
-  function getFDPLimitMs(reportLocalMin, sectors){
-    const bracket = FDP_TABLE_A_HOURS.find(b => b.test(reportLocalMin));
-    const idx = Math.min(Math.max(sectors,1),8) - 1;
-    return {bracket: bracket.label, limitMs: bracket.limits[idx] * 3600000};
-  }
-  function pctTag(valueMs, limitMs){
-    const pct = Math.round(valueMs/limitMs*100);
-    const cls = valueMs > limitMs ? 'alert' : (pct >= 85 ? 'watch' : 'ok');
-    return {pct, cls, label: tagLabel(cls)};
-  }
 
   const CUM_DUTY_LIMITS_MS = {7: 55*3600000, 14: 95*3600000, 28: 190*3600000};
   const FLIGHT_TIME_LIMIT_28D_MS = 100*3600000;
