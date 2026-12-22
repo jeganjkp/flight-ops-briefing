@@ -108,5 +108,17 @@ R.annotate(E, { tzOffset });
 eq('rest 11:30 away from base = reduced', E[0].cad.restStatus, 'reduced');
 eq('rest 11:30 value', hm(E[0].cad.restAfterMin), '11:30');
 
+// Extra pilot on the Sydney flights (2.11.2): long sectors count as one sector.
+const F = [
+  duty([leg('MH141', '2026-12-10', 'KUL', '21:00', '2026-12-11', 'SYD', '07:30')]),
+  duty([leg('MH140', '2026-12-12', 'SYD', '09:30', '2026-12-12', 'KUL', '15:30')])
+];
+R.annotate(F, { tzOffset, extraPilot: d => d.legs[0].flight === 'MH140' });
+eq('no extra pilot on MH141: 2 sectors', F[0].cad.basis, 'Table A 1800-2159 · 2 sects');
+eq('extra pilot on MH140 flagged', F[1].cad.extraPilot, true);
+eq('extra pilot on MH140: Table B 1 sector', F[1].cad.basis, 'Table B, rest 24:15 · 1 sect');
+eq('extra pilot on MH140: max FDP 11:30', hm(F[1].cad.maxFdpMin), '11:30');
+eq('extra pilot: no long-sector step', F[1].cad.longSector, false);
+
 console.log('FDP roster tests: ' + pass + ' passed, ' + fail + ' failed');
 if (fail) { fails.forEach(f => console.log('  FAIL ' + f)); process.exit(1); }

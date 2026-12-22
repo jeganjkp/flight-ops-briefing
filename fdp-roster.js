@@ -38,7 +38,8 @@ var FDPRoster = (function () {
   /*
    duties: the page's duty objects, each with legs[] (depUTC, arrUTC, dep_airport, arr_airport,
            deadhead, duty_report?, duty_debrief?), reportUTC, releaseUTC.
-   opts: { tzOffset(station, ms), debriefMin (default 45), base (default 'KUL') }
+   opts: { tzOffset(station, ms), debriefMin (default 45), base (default 'KUL'),
+           extraPilot(duty) -> true when an additional type-rated pilot is on board (2.11.2) }
   */
   function annotate(duties, opts) {
     var tz = opts.tzOffset, debrief = opts.debriefMin == null ? 45 : opts.debriefMin, base = opts.base || 'KUL';
@@ -59,6 +60,7 @@ var FDPRoster = (function () {
       c.precedingRestMin = restMin;
 
       var op = d.legs.filter(function (l) { return !l.deadhead; });
+      c.extraPilot = !!(opts.extraPilot && opts.extraPilot(d));
       if (!op.length) {
         c.positioningOnly = true;
       } else {
@@ -73,7 +75,7 @@ var FDPRoster = (function () {
           precedingRestMin: restMin == null ? 0 : restMin,
           sectors: op.length,
           longestSectorMin: longest,
-          additionalPilot: false,
+          additionalPilot: c.extraPilot,
           extension: 'none',
           postFlightMin: post,
           lastSectorBlockMin: lastBlock

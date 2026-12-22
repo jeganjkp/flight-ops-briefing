@@ -95,6 +95,8 @@ tr:hover td { background: #fafafa; }
 }
 .report-line { margin-top: 4px; font-weight: 600; color: #1e3a8a; }
 .fdp-line { margin-top: 2px; font-size: 12px; color: #374151; }
+.aug { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 12px; color: #1e3a8a; font-weight: 600; min-height: 32px; cursor: pointer; }
+.aug input { width: 18px; height: 18px; margin: 0; }
 .dest-cell { font-weight: 600; }
 
 .taf-card {
@@ -318,7 +320,7 @@ table.roster-view tr.rv-today td { background: #eefcf3; }
     <tbody><tr><td colspan="9" class="loading">Calculating…</td></tr></tbody>
   </table></div>
   <div class="footer-note" style="text-align:left; margin-top:8px;">
-    Every rostered duty from today on, worked from CAAM CAD 1901 Flight Time Limitations, Issue 01 Rev 01 (15 Nov 2021). FDP runs from report to on-chocks of the last operating sector (2.2); positioning legs are not sectors and positioning after the last working sector is duty only. Report and debrief come from the roster when it prints them, otherwise 75 min before departure at KUL, 60 min ex-station, and 45 min after arrival. Max FDP is Table A (acclimatised, by local report time) or Table B (not acclimatised, by preceding rest) in 2.10. Acclimatisation is an estimate from the roster (2.2): lost when a duty ends where local time differs by more than 2 h from where it started, regained after 3 local nights on the ground. A sector over 7 h is counted as several sectors for a two-pilot crew (2.11.1); with an additional pilot it is not. On-chocks by = report + max FDP, before any commander's discretion (2.15, up to 3 h, not for planning). Minimum rest = the longer of the duty and 12 h (2.14.2); “reduced” means 11–12 h away from base, allowed only with operator accommodation (2.14.3). Cumulative limits: duty 55 h/7 days, 95 h/14 days, 190 h/28 days (2.19.1); flight time 100 h/28 days (2.18.1(a)). The 900 h/12-month flight time limit (2.18.1(b)) needs a full 12-month history and is <b>not computed here</b>. Planning reference only — MAB's OM-A and its CAAM-approved duty-time system govern.
+    Every rostered duty from today on, worked from CAAM CAD 1901 Flight Time Limitations, Issue 01 Rev 01 (15 Nov 2021). FDP runs from report to on-chocks of the last operating sector (2.2); positioning legs are not sectors and positioning after the last working sector is duty only. Report and debrief come from the roster when it prints them, otherwise 75 min before departure at KUL, 60 min ex-station, and 45 min after arrival. Max FDP is Table A (acclimatised, by local report time) or Table B (not acclimatised, by preceding rest) in 2.10. Acclimatisation is an estimate from the roster (2.2): lost when a duty ends where local time differs by more than 2 h from where it started, regained after 3 local nights on the ground. A sector over 7 h is counted as several sectors for a two-pilot crew (2.11.1). Tick “Extra pilot” on a flight that carries an additional type-rated pilot, and it is counted as one sector (2.11.2); the tick is saved in this browser. Any in-flight rest extension (2.12) is not added; use the what-if calculator for that. On-chocks by = report + max FDP, before any commander's discretion (2.15, up to 3 h, not for planning). Minimum rest = the longer of the duty and 12 h (2.14.2); “reduced” means 11–12 h away from base, allowed only with operator accommodation (2.14.3). Cumulative limits: duty 55 h/7 days, 95 h/14 days, 190 h/28 days (2.19.1); flight time 100 h/28 days (2.18.1(a)). The 900 h/12-month flight time limit (2.18.1(b)) needs a full 12-month history and is <b>not computed here</b>. Planning reference only — MAB's OM-A and its CAAM-approved duty-time system govern.
   </div>
 </div>
 
@@ -709,16 +711,26 @@ function reportLineHTML(leg, duties){
 // CAD 1901 FDP figures for each rostered duty (fdp-core.js + fdp-roster.js), worked once per render.
 function ensureCad(duties){
   if(duties.__cad || typeof FDPRoster === 'undefined') return;
-  try { FDPRoster.annotate(duties, {tzOffset, debriefMin: 45, base: (ROSTER.pilot && ROSTER.pilot.base) || 'KUL'}); }
+  try { FDPRoster.annotate(duties, {tzOffset, debriefMin: 45, base: (ROSTER.pilot && ROSTER.pilot.base) || 'KUL', extraPilot: d => extraPilotSet().has(extraPilotKey(d))}); }
   catch(e){ console.error('FDP calculation failed', e); }
   duties.__cad = true;
+}
+// Flights marked as carrying an additional type-rated pilot (2.11.2), kept in this browser.
+function extraPilotKey(d){ const l = d.legs.find(x => !x.deadhead) || d.legs[0]; return `${l.flight}|${l.dep_date}`; }
+function extraPilotSet(){
+  try { return new Set(JSON.parse(localStorage.getItem('fdp_extra_pilot') || '[]')); } catch(_) { return new Set(); }
+}
+function setExtraPilot(key, on){
+  const s = extraPilotSet(); on ? s.add(key) : s.delete(key);
+  try { localStorage.setItem('fdp_extra_pilot', JSON.stringify([...s])); } catch(_) {}
+  renderAll();
 }
 function fdpLineHTML(d, duties){
   ensureCad(duties);
   const c = d.cad;
   if(!c || !c.result || !c.result.ok) return '';
   const z = fmtUTCTime(c.latestOnChocksUTC);
-  return `<div class="detail fdp-line">Max FDP ${fmtHM(c.maxFdpMin*60000)} (${c.result.table.table === 'A' ? 'Table A' : 'Table B'}${c.acclimatised ? '' : ', not acclimatised'}) · on-chocks by ${localHM(c.latestOnChocksUTC, c.lastStation)} ${c.lastStation} / ${z} · planned FDP ${fmtHM(c.plannedFdpMin*60000)}</div>`;
+  return `<div class="detail fdp-line">Max FDP ${fmtHM(c.maxFdpMin*60000)} (${c.result.table.table === 'A' ? 'Table A' : 'Table B'}${c.acclimatised ? '' : ', not acclimatised'}${c.extraPilot ? ', extra pilot' : ''}) · on-chocks by ${localHM(c.latestOnChocksUTC, c.lastStation)} ${c.lastStation} / ${z} · planned FDP ${fmtHM(c.plannedFdpMin*60000)}</div>`;
 }
 
 function labelCells(table){
@@ -996,6 +1008,7 @@ function renderAll(){
         const notes = [];
         if(!c.acclimatised) notes.push('not acclimatised (est)');
         if(c.longSector) notes.push(`${fmtHM(c.longestSectorMin*60000)} sector, 2 pilots`);
+        if(c.extraPilot) notes.push('extra pilot: in-flight rest extension not added');
         if(c.flags && c.flags.early) notes.push('early start');
         if(c.flags && c.flags.night) notes.push('night duty');
         if(c.flags && c.flags.late) notes.push('late finish');
@@ -1003,9 +1016,12 @@ function renderAll(){
         if(c.needsLocalNight) notes.push('rest must include a local night');
         const sub = notes.length ? `<br><span style="font-size:11px;color:#6b7280;">${notes.join(' · ')}</span>` : '';
         const margin = `<br><span style="font-size:11px;color:#6b7280;">${c.marginMin >= 0 ? '+' : ''}${fmtHM(c.marginMin*60000)} vs planned</span>`;
-        return `<tr${style}><td>${d.dep_date.slice(5)}</td><td><b>${d.flight}</b></td><td>${rpt}</td><td>${c.basis}</td><td>${fmtHM(c.plannedFdpMin*60000)}</td><td>${fmtHM(c.maxFdpMin*60000)}</td><td>${fmtLocal(c.latestOnChocksUTC, c.lastStation)}${margin}</td><td>${rest}</td><td><span class="tag ${cls}">${tagLabel(cls)}</span> ${tag.pct}%${sub}</td></tr>`;
+        const aug = c.longestSectorMin > 420
+          ? `<label class="aug"><input type="checkbox" data-aug="${extraPilotKey(d)}"${c.extraPilot ? ' checked' : ''}> Extra pilot</label>` : '';
+        return `<tr${style}><td>${d.dep_date.slice(5)}</td><td><b>${d.flight}</b></td><td>${rpt}</td><td>${c.basis}${aug}</td><td>${fmtHM(c.plannedFdpMin*60000)}</td><td>${fmtHM(c.maxFdpMin*60000)}</td><td>${fmtLocal(c.latestOnChocksUTC, c.lastStation)}${margin}</td><td>${rest}</td><td><span class="tag ${cls}">${tagLabel(cls)}</span> ${tag.pct}%${sub}</td></tr>`;
       }).join('')
     : `<tr><td colspan="9">No upcoming legs found in the loaded roster.</td></tr>`;
+  document.getElementById('fdpTable').onchange = e => { const k = e.target.dataset && e.target.dataset.aug; if(k) setExtraPilot(k, e.target.checked); };
   labelCells(document.getElementById('dutyTable'));
   labelCells(document.getElementById('fdpTable'));
 
