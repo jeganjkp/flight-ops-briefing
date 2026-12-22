@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDP calculator</title>
+<meta name="claude:search" content="A flight duty period calculator for two-pilot aeroplane crews, worked from the Civil Aviation Authority of Malaysia flight time limitations directive CAD 1901. You enter report time, sectors and any extension, and it gives the maximum FDP, latest on-chocks, duty end and minimum rest, with the table row used. It looks like a clean timetable with a duty timeline bar. Also called a duty time calculator, FTL calculator or max FDP table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mute:light-dark(#5c5c5c,#a9a9a9);--line:light-dark(#d9d9d9,#2e2e2e);--soft:light-dark(#f3f3f3,#191919);--red:#e4002b;--redsoft:light-dark(#fde6ea,#3a0d16);--ok:light-dark(#0b6b3a,#5fd394);--warn:light-dark(#8a4b00,#ffb347)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{border-top:10px solid var(--ink);padding-bottom:18px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0;font-weight:800;font-stretch:112%;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:8px 0 0;max-width:70ch}
+.notice{margin-top:16px;border-left:6px solid var(--red);background:var(--redsoft);padding:10px 14px;max-width:80ch}
+.notice b{color:var(--ink)}
+main.band{padding-top:8px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,44px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+form fieldset{border:0;border-top:2px solid var(--ink);margin:0 0 18px;padding:12px 0 0}
+legend{font-weight:800;font-size:18px;padding:0 6px 0 0}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:14px;color:var(--mute);margin:0 0 10px}
+label>span{display:block;margin-bottom:4px}
+input,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:4px;padding:10px 10px;min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible,.seg label:focus-within{outline:3px solid var(--red);outline-offset:1px}
+.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px;min-height:44px;margin:0 0 6px}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--red);flex:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.seg label{margin:0;flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:4px;color:var(--ink);font-size:15px;cursor:pointer;text-align:center}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hint{font-size:13px;color:var(--mute);margin:-4px 0 10px}
+.hide{display:none!important}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:4px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.res{border-top:10px solid var(--red);padding-top:14px}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.big div{border-bottom:1px solid var(--line);padding-bottom:10px}
+.big small{display:block;color:var(--mute);font-size:14px}
+.big strong{display:block;font-size:clamp(34px,6vw,58px);line-height:1;font-weight:800;font-stretch:112%;font-variant-numeric:tabular-nums}
+.big strong.red{color:var(--red)}
+.big em{font-style:normal;color:var(--mute);font-size:14px}
+.err{border:2px solid var(--red);padding:12px 14px;margin:0 0 14px}
+.err b{color:var(--red)}
+.tl{margin:22px 0 6px}
+.bar{display:flex;height:42px;border-radius:3px;overflow:hidden;border:1.5px solid var(--ink)}
+.bar div{display:flex;align-items:center;padding:0 8px;font-size:13px;white-space:nowrap;overflow:hidden}
+.b-fdp{background:var(--ink);color:var(--bg)}
+.b-ext{background:var(--red);color:#fff}
+.b-post{background:light-dark(#9a9a9a,#555);color:#fff}
+.b-rest{background:var(--soft);color:var(--ink)}
+.marks{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px;font-variant-numeric:tabular-nums}
+h2{font-size:22px;font-weight:800;margin:28px 0 8px;font-stretch:108%}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+ol.steps li b{font-variant-numeric:tabular-nums}
+.ref{color:var(--red);font-weight:700;font-size:14px}
+ul.flags{margin:0;padding:0;list-style:none}
+ul.flags li{padding:8px 0 8px 14px;border-left:4px solid var(--warn);margin:0 0 8px;background:var(--soft)}
+ul.flags li.info{border-left-color:var(--line)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 6px;text-align:center}
+th{background:var(--soft);font-weight:700}
+td.hit{background:var(--red);color:#fff;font-weight:800}
+tr.hitrow th{color:var(--red)}
+.cum td,.cum th{text-align:start}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--red);font-weight:700}.cau{color:var(--warn);font-weight:700}
+footer.band{border-top:2px solid var(--ink);color:var(--mute);font-size:14px}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13px}.big{grid-template-columns:minmax(0,1fr)}ol.steps li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media print{.notice{border-left-color:#000}form{display:none}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <p style="margin:0 0 8px"><a href="index.html" style="color:inherit">← Flight Ops Briefing</a></p>
+  <h1>FDP calculator</h1>
+  <p class="sub">Maximum flight duty period, latest on-chocks and minimum rest for two-pilot aeroplane crews, from CAAM Civil Aviation Directive 1901, Flight Time Limitations, Issue 01 Revision 01 (in force from 15 November 2021).</p>
+  <p class="notice"><b>Planning aid only.</b> Your operator's OM-A and the current CAAM rules govern. Check every figure against them before you rely on it, and report errors.</p>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+<form id="f" autocomplete="off" novalidate>
+  <fieldset>
+    <legend>Report</legend>
+    <div class="row">
+      <label><span>Report date</span><input type="date" id="rDate"></label>
+      <label><span>Report time (local)</span><input type="time" id="rTime" value="07:30" step="60"></label>
+    </div>
+    <div class="row">
+      <label><span>Sectors planned</span><input type="number" id="sectors" min="1" max="12" step="1" value="2" inputmode="numeric"></label>
+      <label><span>UTC offset of report point (h)</span><input type="number" id="utcOff" step="0.25" value="8" inputmode="decimal"></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="delayed"> Report time delayed before leaving rest (2.7)</label>
+    <div id="delayBox" class="hide">
+      <label><span>Original report time (local)</span><input type="time" id="oTime" value="06:00" step="60"></label>
+      <p class="hint">The report time above is then the new, delayed time.</p>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Crew state</legend>
+    <div class="seg" role="radiogroup" aria-label="Acclimatisation">
+      <label><input type="radio" name="accl" id="acclY" value="y" checked> Acclimatised</label>
+      <label><input type="radio" name="accl" id="acclN" value="n"> Not acclimatised</label>
+    </div>
+    <div id="restBox" class="hide">
+      <label><span>Preceding rest (h:mm)</span><input type="text" id="prevRest" value="24:00" inputmode="numeric" placeholder="24:00"></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="reducedBefore"> Preceding rest was a reduced rest</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Long sectors (2.11)</legend>
+    <label><span>Longest planned sector, block time (h:mm)</span><input type="text" id="longest" value="" inputmode="numeric" placeholder="e.g. 4:10"></label>
+    <label class="chk"><input type="checkbox" id="addPilot"> Additional current type-rated pilot on board</label>
+    <p class="hint">Over 7 hours with only two pilots, the sector is counted as several sectors.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Extension</legend>
+    <div class="seg" role="radiogroup" aria-label="Extension">
+      <label><input type="radio" name="ext" id="extNone" value="none" checked> None</label>
+      <label><input type="radio" name="ext" id="extBunk" value="bunk"> In-flight rest, bunk</label>
+      <label><input type="radio" name="ext" id="extSeat" value="seat"> In-flight rest, seat</label>
+      <label><input type="radio" name="ext" id="extSplit" value="split"> Split duty</label>
+    </div>
+    <div id="ifrBox" class="hide">
+      <label><span>Total in-flight rest per crew member (h:mm)</span><input type="text" id="ifRest" value="4:00" inputmode="numeric"></label>
+    </div>
+    <div id="splitBox" class="hide">
+      <div class="row">
+        <label><span>Ground time between sectors (h:mm)</span><input type="text" id="splitBreak" value="5:00" inputmode="numeric"></label>
+        <label><span>Post- and pre-flight duties inside it (min)</span><input type="number" id="splitAllow" value="30" min="30" step="5" inputmode="numeric"></label>
+      </div>
+      <p class="hint">CAD minimum for these duties is 30 minutes in total. Use your OM-A figure if larger.</p>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>After the last sector</legend>
+    <div class="row">
+      <label><span>Post-flight duty (min)</span><input type="number" id="post" value="30" min="0" step="5" inputmode="numeric"></label>
+      <label><span>Last sector block time (h:mm)</span><input type="text" id="lastBlock" value="1:45" inputmode="numeric" placeholder="optional"></label>
+    </div>
+    <p class="hint">CAD sets 30 minutes post-flight as the minimum for major operators. Block time gives the latest off-blocks for the last sector.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Running totals (optional)</legend>
+    <p class="hint">Hours already worked or flown in each window, not counting this duty.</p>
+    <div class="row">
+      <label><span>Duty, last 7 days (h:mm)</span><input type="text" id="d7" inputmode="numeric" placeholder="e.g. 32:30"></label>
+      <label><span>Duty, last 14 days</span><input type="text" id="d14" inputmode="numeric"></label>
+      <label><span>Duty, last 28 days</span><input type="text" id="d28" inputmode="numeric"></label>
+      <label><span>Flight time, last 28 days</span><input type="text" id="f28" inputmode="numeric"></label>
+      <label><span>Flight time, 12 months to end of last month</span><input type="text" id="f12" inputmode="numeric"></label>
+      <label><span>Flight time planned on this duty</span><input type="text" id="fThis" inputmode="numeric" placeholder="e.g. 4:30"></label>
+    </div>
+  </fieldset>
+  <button type="button" id="reset">Reset to example</button>
+</form>
+
+<section class="res" aria-live="polite">
+  <div id="errs"></div>
+  <div class="big">
+    <div><small>Maximum FDP</small><strong id="oMax" class="red">–</strong><em id="oMaxSub"></em></div>
+    <div><small>Latest on-chocks</small><strong id="oOn">–</strong><em id="oOnSub"></em></div>
+    <div><small>Duty ends</small><strong id="oEnd">–</strong><em id="oEndSub"></em></div>
+    <div><small>Minimum rest</small><strong id="oRest">–</strong><em id="oRestSub"></em></div>
+  </div>
+  <div class="tl" aria-hidden="true">
+    <div class="bar" id="bar"></div>
+    <div class="marks" id="marks"></div>
+  </div>
+
+  <h2>How it was worked out</h2>
+  <ol class="steps" id="steps"></ol>
+
+  <h2>Things to check</h2>
+  <ul class="flags" id="flags"></ul>
+
+  <div id="cumWrap" class="hide">
+    <h2>Running totals after this duty</h2>
+    <div class="scroll"><table class="cum"><thead><tr><th>Limit</th><th>Before</th><th>After</th><th>Status</th></tr></thead><tbody id="cum"></tbody></table></div>
+  </div>
+
+  <h2 id="tblTitle">Table A, two or more flight crew, acclimatised</h2>
+  <div class="scroll"><table id="tbl"></table></div>
+  <p class="hint" style="margin-top:8px">Hours. ¼ = 15 min. The highlighted cell is the one used.</p>
+</section>
+</div></main>
+
+<footer class="band"><div class="wrap">
+  <p><b>Source.</b> Civil Aviation Authority of Malaysia, Civil Aviation Directive 1901, Flight Time Limitations, Issue 01 Revision 01, 15 November 2021 (Revision 01 changed only paragraph 2.9.4, standby; the FDP tables are unchanged from Issue 01 Revision 00 of 1 April 2021). Paragraph numbers on this page refer to that directive.</p>
+  <p><b>Not covered.</b> Single-pilot crews (Table C), helicopters (Table D), standby (2.9), positioning (2.8), cabin crew (2.21) and pilot-in-command's discretion, which is shown as a note and never added to the planned figure.</p>
+  <p>Built as a planning aid. Your operator's OM-A and the current CAAM rules govern.</p>
+</div></footer>
+
+<script src="fdp-core.js"></script>
+
+<script>
+{
+  const C = FDPCore;
+  const $ = id => document.getElementById(id);
+  const ids = ['rDate','rTime','sectors','utcOff','delayed','oTime','acclY','acclN','prevRest','reducedBefore','longest','addPilot','extNone','extBunk','extSeat','extSplit','ifRest','splitBreak','splitAllow','post','lastBlock','d7','d14','d28','f28','f12','fThis'];
+  const KEY = 'fdp-calc-v1';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  const defaults = {};
+  for (const id of ids) { const e = $(id); defaults[id] = /checkbox|radio/.test(e.type) ? e.checked : e.value; }
+
+  function save() { try { const o = {}; for (const id of ids) { const e = $(id); o[id] = /checkbox|radio/.test(e.type) ? e.checked : e.value; } localStorage.setItem(KEY, JSON.stringify(o)); } catch (x) {} }
+  function load() { try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!o) return; for (const id of ids) if (id in o) { const e = $(id); if (/checkbox|radio/.test(e.type)) e.checked = !!o[id]; else e.value = o[id]; } } catch (x) {} }
+
+  function dateLabel(abs, offMin) {
+    const base = $('rDate').value || today();
+    const [y, m, d] = base.split('-').map(Number);
+    const t = Date.UTC(y, m - 1, d) + abs * 60000;
+    const dt = new Date(t);
+    const cl = C.fmtClock(abs);
+    let s = dt.getUTCDate() + ' ' + MON[dt.getUTCMonth()] + ' ' + cl.hm + ' LT';
+    if (!isNaN(offMin)) { const z = new Date(t - offMin * 60000); s += ' · ' + String(z.getUTCHours()).padStart(2,'0') + ':' + String(z.getUTCMinutes()).padStart(2,'0') + 'Z'; }
+    return s;
+  }
+
+  function show() {
+    $('delayBox').classList.toggle('hide', !$('delayed').checked);
+    $('restBox').classList.toggle('hide', !$('acclN').checked);
+    $('ifrBox').classList.toggle('hide', !($('extBunk').checked || $('extSeat').checked));
+    $('splitBox').classList.toggle('hide', !$('extSplit').checked);
+  }
+
+  function num(v) { return v === '' ? null : Number(v); }
+
+  function run() {
+    show();
+    const ext = document.querySelector('input[name=ext]:checked').value;
+    const inp = {
+      reportMin: C.parseClock($('rTime').value),
+      delayed: $('delayed').checked,
+      originalReportMin: C.parseClock($('oTime').value),
+      acclimatised: $('acclY').checked,
+      precedingRestMin: C.parseDur($('prevRest').value),
+      sectors: num($('sectors').value),
+      longestSectorMin: C.parseDur($('longest').value),
+      additionalPilot: $('addPilot').checked,
+      extension: ext,
+      inflightRestMin: C.parseDur($('ifRest').value),
+      splitBreakMin: C.parseDur($('splitBreak').value),
+      splitAllowanceMin: num($('splitAllow').value),
+      reducedRestBefore: $('reducedBefore').checked,
+      postFlightMin: num($('post').value),
+      lastSectorBlockMin: C.parseDur($('lastBlock').value)
+    };
+    const bad = [];
+    for (const [id, name] of [['prevRest','preceding rest'],['longest','longest sector'],['ifRest','in-flight rest'],['splitBreak','ground time'],['lastBlock','last sector block time'],['d7','7-day duty'],['d14','14-day duty'],['d28','28-day duty'],['f28','28-day flight time'],['f12','12-month flight time'],['fThis','planned flight time']]) {
+      if (Number.isNaN(C.parseDur($(id).value))) bad.push('Write ' + name + ' as h:mm, for example 7:45.');
+    }
+    const r = C.compute(inp);
+    const off = Math.round(Number($('utcOff').value) * 60);
+    const errs = bad.concat(r.errors || []);
+    $('errs').innerHTML = errs.length ? '<div class="err">' + errs.map(e => '<p style="margin:4px 0"><b>Check:</b> ' + esc(e) + '</p>').join('') + '</div>' : '';
+    if (!r.ok) {
+      for (const k of ['oMax','oOn','oEnd','oRest']) $(k).textContent = '–';
+      for (const k of ['oMaxSub','oOnSub','oEndSub','oRestSub']) $(k).textContent = '';
+      $('bar').innerHTML = ''; $('marks').innerHTML = ''; $('steps').innerHTML = ''; $('flags').innerHTML = '';
+      drawTable(null); save(); return;
+    }
+    $('oMax').textContent = C.fmtHM(r.maxFdpMin);
+    $('oMaxSub').textContent = 'Table ' + r.table.table + (r.extMin ? ' ' + C.fmtHM(r.baseMin) + ' + ' + C.fmtHM(r.extMin) + ' extension' : '') + ', from ' + C.fmtClock(r.fdpStartAbs).hm;
+    $('oOn').textContent = C.fmtClock(r.latestOnChocksAbs).hm;
+    $('oOnSub').textContent = dateLabel(r.latestOnChocksAbs, off) + (r.latestOffBlocksAbs !== null ? ' · off-blocks by ' + C.fmtClock(r.latestOffBlocksAbs).hm : '');
+    $('oEnd').textContent = C.fmtClock(r.dutyEndAbs).hm;
+    $('oEndSub').textContent = 'Duty ' + C.fmtHM(r.dutyMin) + ' · ' + dateLabel(r.dutyEndAbs, off);
+    $('oRest').textContent = C.fmtHM(r.minRestMin);
+    $('oRestSub').textContent = 'Next report from ' + dateLabel(r.nextReportAbs, off);
+
+    const total = (r.nextReportAbs - r.fdpStartAbs) || 1;
+    const seg = (cls, mins, label) => mins > 0 ? '<div class="' + cls + '" style="width:' + (mins / total * 100).toFixed(2) + '%" title="' + esc(label) + '">' + esc(label) + '</div>' : '';
+    $('bar').innerHTML = seg('b-fdp', r.baseMin, 'FDP ' + C.fmtHM(r.baseMin)) + seg('b-ext', r.extMin, '+' + C.fmtHM(r.extMin)) + seg('b-post', r.postFlightMin, 'Post') + seg('b-rest', r.minRestMin, 'Rest ' + C.fmtHM(r.minRestMin));
+    $('marks').innerHTML = [['Start', r.fdpStartAbs], ['On-chocks', r.latestOnChocksAbs], ['Duty end', r.dutyEndAbs], ['Next report', r.nextReportAbs]].map(([l, a]) => '<span>' + esc(l) + ' ' + esc(C.fmtClock(a).hm) + (a >= 1440 ? ' +' + Math.floor(a / 1440) : '') + '</span>').join('');
+
+    $('steps').innerHTML = r.steps.map(s => '<li><span class="ref">' + esc(s.ref) + '</span><span>' + esc(s.text) + '</span></li>').join('');
+    $('flags').innerHTML = r.warnings.map(w => '<li><span class="ref">' + esc(w.ref) + '</span> ' + esc(w.text) + '</li>').join('') + r.notes.map(w => '<li class="info"><span class="ref">' + esc(w.ref) + '</span> ' + esc(w.text) + '</li>').join('');
+
+    const cum = { d7: C.parseDur($('d7').value), d14: C.parseDur($('d14').value), d28: C.parseDur($('d28').value), f28: C.parseDur($('f28').value), f12: C.parseDur($('f12').value) };
+    const rows = C.cumulative(cum, r.dutyMin, C.parseDur($('fThis').value) || 0);
+    $('cumWrap').classList.toggle('hide', !rows.length);
+    const word = { ok: '<span class="ok">Within</span>', caution: '<span class="cau">Check</span>', over: '<span class="bad">Over</span>' };
+    $('cum').innerHTML = rows.map(x => '<tr><td>' + esc(x.label) + ' <span class="ref">' + esc(x.ref) + '</span></td><td>' + esc(C.fmtHM(x.before)) + '</td><td>' + esc(C.fmtHM(x.after)) + '</td><td>' + word[x.status] + (x.status === 'caution' && x.ref === '2.19.1(a)' ? ' 60 h only for unforeseen delays' : '') + (x.status === 'caution' && x.ref === '2.18.1(a)' ? ' allowed only for a single sector on the 28th day' : '') + '</td></tr>').join('');
+
+    drawTable(r.table);
+    save();
+  }
+
+  const frac = h => { const w = Math.floor(h), f = h - w; return w + (f === 0.25 ? '¼' : f === 0.5 ? '½' : f === 0.75 ? '¾' : ''); };
+  function drawTable(t) {
+    const isB = t && t.table === 'B';
+    $('tblTitle').textContent = isB ? 'Table B, two or more flight crew, not acclimatised' : 'Table A, two or more flight crew, acclimatised';
+    const data = isB ? C.TABLE_B : C.TABLE_A;
+    const cols = isB ? ['1','2','3','4','5','6','7 or more'] : ['1','2','3','4','5','6','7','8 or more'];
+    let h = '<thead><tr><th>' + (isB ? 'Preceding rest (h)' : 'Local time of start') + '</th>' + cols.map(c => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>';
+    for (const row of Object.keys(data)) {
+      const hit = t && t.row === row;
+      h += '<tr' + (hit ? ' class="hitrow"' : '') + '><th>' + esc(row) + '</th>' + data[row].map((v, i) => '<td' + (hit && i === t.colIndex ? ' class="hit"' : '') + '>' + frac(v) + '</td>').join('') + '</tr>';
+    }
+    $('tbl').innerHTML = h + '</tbody>';
+  }
+
+  load();
+  if (!$('rDate').value) $('rDate').value = today();
+  $('f').addEventListener('input', run);
+  $('f').addEventListener('change', run);
+  $('reset').addEventListener('click', () => { for (const id of ids) { const e = $(id); if (/checkbox|radio/.test(e.type)) e.checked = defaults[id]; else e.value = defaults[id]; } $('rDate').value = today(); run(); });
+  run();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
